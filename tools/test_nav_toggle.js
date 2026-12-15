@@ -1,5 +1,5 @@
 // Verify the sidebar expand/collapse + chapter-memory logic from reader/index.html
-// against a minimal DOM stub. Run: node _tools/test_nav_toggle.js
+// against a minimal DOM stub. Run: node tools/test_nav_toggle.js
 'use strict';
 
 const fs = require('fs');

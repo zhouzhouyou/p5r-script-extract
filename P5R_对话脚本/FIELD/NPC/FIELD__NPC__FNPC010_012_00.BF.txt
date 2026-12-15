@@ -87,7 +87,7 @@
     «ID MSG_BAR_PARA_NG  对话»
 
 〔旁白〕要想在新男大姐打工，
-    需要[stIcon 4][stLabel 4]达到[stLvLabel 4 3]、[stIcon 2][stLabel 2]达到[stLvLabel 2 3]
+    需要体贴达到等级3、灵巧达到等级3
     才可以。
     «ID MSG_Arbeit_Bar_NG  对话»
 
@@ -132,14 +132,14 @@
     «ID MSG_ArbeitThink_common_R  对话»
 
 【摩尔加纳】在这家店工作，也许能学到对所有人一视同仁接待的
-    [stIcon 4][stLabel 4]哦……！
+    体贴哦……！
     «ID MSG_ArbeitThink_common_m  对话»
 
-〔旁白〕感觉[stIcon 4][stLabel 4]已经足够了……
+〔旁白〕感觉体贴已经足够了……
     «ID MND_Bar_ParamEndInfo  对话»
 
 〔旁白〕感觉再加把劲就能掌握
-    [stIcon 4][stLabel 4]的诀窍了……
+    体贴的诀窍了……
     «ID MND_Bar_ParamUpInfo  对话»
 
 【选项】SEL_Work
@@ -155,21 +155,21 @@
     «ID MSG_ArbeitOK_Cancel  对话»
 
 【摩尔加纳】在酒吧接触客人，
-    或许可以磨练[stIcon 3][stLabel 4]哦？
+    或许可以磨练体贴哦？
     «ID MSG_Sentou_ParamInfo_int  对话»
 
 〔旁白〕如果在这里工作的话，
     似乎可以在各个方面磨练自己……
     «ID MND_Sentou_ParamInfo  对话»
 
-〔旁白〕感觉[stIcon 4][stLabel 4]已经足够了……
+〔旁白〕感觉体贴已经足够了……
     «ID MND_Sentou_ParamEndInfo  对话»
 
-〔旁白〕再过不久就能掌握[stIcon 1][stLabel 0]的
+〔旁白〕再过不久就能掌握知识的
     诀窍了……
     «ID MND_RankUp_OK_Chishiki  对话»
 
-〔旁白〕感觉还没掌握到[stIcon 1][stLabel 0]的
+〔旁白〕感觉还没掌握到知识的
     诀窍……
     «ID MND_RankUp_NG_Chishiki  对话»
 
@@ -180,15 +180,15 @@
 〔旁白〕感觉抓到诀窍了。
     «ID MND_INC_PARAMCHK_M_TISIK  对话»
 
-〔旁白〕在这里锻炼[stIcon 0][stLabel 0]，
+〔旁白〕在这里锻炼知识，
     或许可以掌握些什么……
     «ID MND_INC_PARAMCHK_S_TISIK  对话»
 
-〔旁白〕再过不久就能掌握[stIcon 1][stLabel 1]的
+〔旁白〕再过不久就能掌握魅力的
     诀窍了……
     «ID MND_RankUp_OK_Miryoku  对话»
 
-〔旁白〕感觉还没掌握到[stIcon 1][stLabel 1]的
+〔旁白〕感觉还没掌握到魅力的
     诀窍……
     «ID MND_RankUp_NG_Miryoku  对话»
 
@@ -199,19 +199,19 @@
 〔旁白〕感觉抓到诀窍了。
     «ID MND_INC_PARAMCHK_M_MIRYO  对话»
 
-〔旁白〕在这里锻炼[stIcon 1][stLabel 1]，
+〔旁白〕在这里锻炼魅力，
     或许可以掌握些什么……
     «ID MND_INC_PARAMCHK_S_MIRYO  对话»
 
-〔旁白〕再过不久就能掌握[stIcon 2][stLabel 2]的
+〔旁白〕再过不久就能掌握灵巧的
     诀窍了……
     «ID MND_RankUp_OK_Kiyou  对话»
 
-〔旁白〕感觉还没掌握到[stIcon 2][stLabel 2]的
+〔旁白〕感觉还没掌握到灵巧的
     诀窍……
     «ID MND_RankUp_NG_Kiyou  对话»
 
-〔旁白〕如果顺利，或许能掌握[stIcon 2][stLabel 2]的
+〔旁白〕如果顺利，或许能掌握灵巧的
     诀窍……
     «ID MND_RankUp_OK_Kiyou_Beef  对话»
 
@@ -222,15 +222,15 @@
 〔旁白〕感觉抓到诀窍了。
     «ID MND_INC_PARAMCHK_M_KIYOU  对话»
 
-〔旁白〕在这里锻炼[stIcon 2][stLabel 2]，
+〔旁白〕在这里锻炼灵巧，
     或许可以掌握些什么……
     «ID MND_INC_PARAMCHK_S_KIYOU  对话»
 
-〔旁白〕再过不久就能掌握[stIcon 3][stLabel 3]的
+〔旁白〕再过不久就能掌握勇气的
     诀窍了……
     «ID MND_RankUp_OK_Dokyo  对话»
 
-〔旁白〕感觉还没掌握到[stIcon 3][stLabel 3]的
+〔旁白〕感觉还没掌握到勇气的
     诀窍……
     «ID MND_RankUp_NG_Dokyo  对话»
 
@@ -241,19 +241,19 @@
 〔旁白〕感觉抓到诀窍了。
     «ID MND_INC_PARAMCHK_M_DOKYO  对话»
 
-〔旁白〕在这里锻炼[stIcon 3][stLabel 3]，
+〔旁白〕在这里锻炼勇气，
     或许可以掌握些什么……
     «ID MND_INC_PARAMCHK_S_DOKYO  对话»
 
-〔旁白〕再过不久就能掌握[stIcon 4][stLabel 4]的
+〔旁白〕再过不久就能掌握体贴的
     诀窍了……
     «ID MND_RankUp_OK_Yasasisa  对话»
 
-〔旁白〕感觉还没掌握到[stIcon 4][stLabel 4]的
+〔旁白〕感觉还没掌握到体贴的
     诀窍……
     «ID MND_RankUp_NG_Yasasisa  对话»
 
-〔旁白〕如果顺利，或许能掌握[stIcon 4][stLabel 4]的
+〔旁白〕如果顺利，或许能掌握体贴的
     诀窍……
     «ID MND_RankUp_OK_Yasasisa_F  对话»
 
@@ -264,6 +264,6 @@
 〔旁白〕感觉抓到诀窍了。
     «ID MND_INC_PARAMCHK_M_YASAS  对话»
 
-〔旁白〕在这里锻炼[stIcon 4][stLabel 4]，
+〔旁白〕在这里锻炼体贴，
     或许可以掌握些什么……
     «ID MND_INC_PARAMCHK_S_YASAS  对话»

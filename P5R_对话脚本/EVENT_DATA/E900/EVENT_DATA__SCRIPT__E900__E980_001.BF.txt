@@ -79,39 +79,39 @@
     学长，我下次一定会成功的。
     «ID MSG_UZUKI_COMMENT3  对话»
 
-【坂本　龙司】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]哎呀～好久没笑得这么开心了。
+【坂本　龙司】哎呀～好久没笑得这么开心了。
     今天谢谢你啦，我们下次再来吧。
     «ID MSG_RYUJI_COMMENT  对话»
 
-【摩尔加纳】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]大家都很开心呢。
+【摩尔加纳】大家都很开心呢。
     这样一来，士气也就大大提升了！
     «ID MSG_MORU_COMMENT  对话»
 
-【高卷　杏】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]啊～好开心！
+【高卷　杏】啊～好开心！
     下次再和大家一起玩吧！
     «ID MSG_ANNE_COMMENT  对话»
 
-【佑介】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]度过了无比刺激的时光。
+【佑介】度过了无比刺激的时光。
     谢谢你，[lName]。
     «ID MSG_YUSUKE_COMMENT  对话»
 
-【真】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]偶尔像这样出来玩也不错呢。
+【真】偶尔像这样出来玩也不错呢。
     下次再和大家一起来吧。
     «ID MSG_MAKOTO_COMMENT  对话»
 
-【春】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]好开心啊。
+【春】好开心啊。
     下次再和大家一起来玩吧！
     «ID MSG_HARU_COMMENT  对话»
 
-【双叶】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]呼、呼……
+【双叶】呼、呼……
     人界也还挺……不错的嘛，嗯。
     «ID MSG_FUTABA_COMMENT  对话»
 
-【吾郎】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]我很少和同龄人一起玩，
+【吾郎】我很少和同龄人一起玩，
     所以觉得还不错。
     «ID MSG_GORO_COMMENT  对话»
 
-【霞】[coop 2 5 3][coop 3 5 6][coop 4 5 7][coop 5 5 5][coop 7 5 4][coop 8 5 2][coop 9 5 9][coop 10 5 8]有些事情不试试看就不知道呢。
+【霞】有些事情不试试看就不知道呢。
     我今天玩得很开心哦。
     «ID MSG_UZUKI_COMMENT  对话»
 

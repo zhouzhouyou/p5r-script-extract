@@ -149,20 +149,20 @@
 〔旁白〕明智似乎想和你在附近的咖啡店讨论事情……
     «ID MND_AKECHI_COOP_C02_01  对话»
 
-〔旁白〕现在的[stIcon 1][stLabel 1]
+〔旁白〕现在的魅力
     应该可以让明智放心了，但……
-    如果没有[stLvLabel 0 3]程度的[stIcon 0][stLabel 0]，
+    如果没有等级3程度的知识，
     似乎无法和明智进行讨论……
     «ID MND_AKECHI_COOP_C02_02  对话»
 
-〔旁白〕以现在的[stIcon 0][stLabel 0]
+〔旁白〕以现在的知识
     应该能和明智进行讨论了，但……
-    如果没有[stLvLabel 1 3]程度的[stIcon 1][stLabel 1]，
+    如果没有等级3程度的魅力，
     似乎和明智不相称……
     «ID MND_AKECHI_COOP_C02_03  对话»
 
-〔旁白〕如果有[stLvLabel 0 3]程度的[stIcon 0][stLabel 0]，
-    和[stLvLabel 1 3]程度的[stIcon 1][stLabel 1]……
+〔旁白〕如果有等级3程度的知识，
+    和等级3程度的魅力……
     或许就能和明智平起平坐了……
     «ID MND_AKECHI_COOP_C02_04  对话»
 
@@ -179,7 +179,7 @@
     所以很担心会不会给你添麻烦……
     «ID MSG_AKECHI_COOP_C02_11  对话»
 
-〔旁白〕凭着无比的[stIcon 0][stLabel 0]和[stIcon 1][stLabel 1]，
+〔旁白〕凭着无比的知识和魅力，
     应该能够满足明智了……！
     «ID MND_AKECHI_COOP_C02_05  对话»
 
@@ -263,9 +263,9 @@
 
 〔旁白〕就算他用右手打，
     但能在策略上赢得了明智吗……
-    以现在的[stIcon 0][stLabel 0]，
+    以现在的知识，
     或许会被明智算计的……
-    如果有[stLvLabel 0 4]程度的[stIcon 0][stLabel 0]，
+    如果有等级4程度的知识，
     应该能和明智来场精彩的对决……
     «ID MND_AKECHI_COOP_C06_02  对话»
 
@@ -275,7 +275,7 @@
     我会在这里等你的。
     «ID MSG_AKECHI_COOP_C06_00_0_5  对话»
 
-〔旁白〕以现在的[stIcon 0][stLabel 0]，
+〔旁白〕以现在的知识，
     应该能和明智来场精彩的对决……！
     «ID MND_AKECHI_COOP_C06_03  对话»
 
@@ -319,7 +319,7 @@
     我也想转换一下心情呢……
     «ID MSG_AKECHI_COOP_C00_02  对话»
 
-〔旁白〕在[var 2]属性的人格面具[var 5]的影响下，
+〔旁白〕在〔属性〕属性的人格面具〔人格面具名〕的影响下，
     似乎可以和明智度过更亲密的时光……
     «ID MND_COOP_DOUZOKUSEI  对话»
 

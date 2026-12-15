@@ -23,7 +23,8 @@
   /* Absolute positioning instead of CSS grid tracks: a grid's implicit row grows
      to its content (measured 24894px here), which left every inner pane with
      nothing to scroll. Explicit insets keep all three columns viewport height. */
-  #app{position:fixed;inset:0}
+  #app{position:fixed;inset:46px 0 0 0}
+  #app.hidden{display:none}
   #nav{position:absolute;top:0;left:0;bottom:0;width:236px;
        background:var(--panel);border-right:1px solid var(--line);
        display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
@@ -217,6 +218,25 @@
     margin:0 0 10px 13px;padding:5px 10px;border:1px dashed #3a4354;border-radius:6px;
     color:#9a8b74;font-size:11px;font-family:Consolas,monospace;word-break:break-word;
   }
+  .tlBranchHead{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .tlBranchTitle{color:#d8b96a}
+  .tlSoloHead .tlBranchTitle{color:#8a94a8}
+  .tlCondToggle{
+    font:inherit;font-family:"Microsoft YaHei",sans-serif;font-size:10.5px;line-height:1.6;
+    color:var(--fg3);border:1px solid #333c4c;border-radius:10px;padding:0 7px;
+    background:#141a22;cursor:pointer;white-space:nowrap;
+  }
+  .tlCondToggle:hover{border-color:var(--accent2);color:#d8b96a}
+  .tlCondList{
+    margin:0 0 10px 13px;padding:7px 11px;border:1px dashed #3a4354;border-radius:6px;
+    background:#141a22;color:#9a8b74;font-size:11px;font-family:Consolas,monospace;
+    line-height:1.8;word-break:break-word;
+  }
+  .tlCondLine{padding:1px 0}
+  .tlDynToggle{cursor:pointer}
+  .tlDynToggle:hover{color:#e0b877}
+  .tlDynList{margin-top:5px}
+  .tlDynNote{margin-bottom:6px}
   /* messages that are empty in the game data (kept so indices stay aligned) */
   .say.emptyLine{color:#3f4757;font-style:italic}
 
@@ -234,12 +254,27 @@
     font:inherit;width:7em;padding:0;min-width:3em;
   }
   .var.editing{border-color:var(--accent2);box-shadow:0 0 0 2px rgba(240,160,75,.2)}
+  /* runtime placeholder chips inferred from context, e.g. [var 0] -> 金额 */
+  .rt{
+    display:inline-block;vertical-align:baseline;margin:0 1px;padding:0 5px;
+    border:1px dashed #46536b;border-radius:4px;background:#1b222e;
+    color:#a9bad3;font-size:.86em;line-height:1.55;cursor:help;white-space:nowrap;
+  }
+  .rt:hover{border-color:#7d8fae;background:#222b3a;color:#d9e4f5}
+  .rt.fallback{border-color:#6b5a2a;color:#c9a86a;background:#221d13}
   #varPanel{
     margin:0 0 18px;padding:12px 14px;border:1px solid #3a3320;border-radius:8px;
     background:#1a1710;
   }
   #varPanel h3{margin:0 0 4px;font-size:12.5px;color:var(--accent2);font-weight:600}
   #varPanel .tip{color:var(--fg3);font-size:11px;margin-bottom:9px;line-height:1.7}
+  #varPanel h3.sub{margin-top:14px;padding-top:12px;border-top:1px dashed #3a3320;color:#b99a52}
+  .tagRow{margin:8px 0;padding:7px 9px;border:1px solid #2d2a20;border-radius:6px;background:#15130e}
+  .tagHead{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
+  .tagHead code{font-family:Consolas,monospace;font-size:11.5px;color:#e6c27a;background:#0f1218;padding:1px 5px;border-radius:4px}
+  .tagHead .tagCnt{color:var(--fg3);font-size:10.5px;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tagMeaning{color:var(--fg2);font-size:11px;line-height:1.7}
+  .tagLabels{color:var(--fg3);font-size:10.5px;line-height:1.7;margin-top:3px}
   .varRow{display:flex;align-items:center;gap:9px;margin:6px 0}
   .varRow .nm{font-family:Consolas,monospace;color:#ffd79a;font-size:12px;min-width:74px}
   .varRow input[type=text]{
@@ -265,9 +300,83 @@
   ::-webkit-scrollbar-thumb{background:#2b323f;border-radius:5px}
   ::-webkit-scrollbar-thumb:hover{background:#3a4354}
   ::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- top view tabs + conditions view ---------- */
+  #tabbar{position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:center;gap:2px;padding:0 12px;
+          background:#0b0d12;border-bottom:1px solid var(--line);z-index:60}
+  .tabbtn{height:45px;padding:0 16px;font-size:13.5px;color:var(--fg2);border-bottom:2px solid transparent;letter-spacing:.3px}
+  .tabbtn:hover{color:var(--fg);background:#131720}
+  .tabbtn.on{color:#fff;border-bottom-color:var(--accent);background:#131720}
+  #condView{position:fixed;top:46px;left:0;right:0;bottom:0;overflow-y:auto;display:none;background:var(--bg);z-index:5}
+  #condView.on{display:block}
+  #condWrap{max-width:1180px;margin:0 auto;padding:22px 24px 90px}
+  #condHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  #condHead h2{margin:0;font-size:20px;letter-spacing:.5px}
+  #condSub{color:var(--fg3);font-size:12.5px;margin-top:5px;line-height:1.7}
+  #condTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #condQ{width:270px;max-width:60vw;background:#11151c;border:1px solid var(--line);border-radius:6px;color:var(--fg);padding:7px 10px;outline:none}
+  #condQ:focus{border-color:#3d4759}
+  #condFilters{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px;
+               display:flex;flex-direction:column;gap:8px}
+  .condRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .condChip{font-size:12px;padding:4px 11px;border:1px solid var(--line);border-radius:12px;color:var(--fg2);background:transparent}
+  .condChip:hover{border-color:#3d4759;color:var(--fg)}
+  .condChip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .condChip .n{opacity:.72;margin-left:4px;font-size:11px}
+  .condMetaRow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--fg3);font-size:12px}
+  .condCheck{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+  .condCheck input{accent-color:var(--accent)}
+  #condCount{margin-left:auto;color:var(--fg3);font-size:12px;font-variant-numeric:tabular-nums}
+  .condCard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 9px;margin-bottom:10px;cursor:pointer;
+            transition:border-color .12s,background .12s}
+  .condCard:hover{border-color:#3a4354;background:#181d26}
+  .condCard.on{border-color:var(--accent2);box-shadow:inset 3px 0 0 var(--accent2)}
+  .condCard:focus{outline:2px solid #3d4759;outline-offset:1px}
+  .condCardHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .condBadge{font-size:11.5px;padding:2px 8px;border-radius:9px;border:1px solid rgba(255,255,255,.12);color:var(--fg);white-space:nowrap;font-weight:600}
+  .condBadge[data-stat="知识"]{color:#8ab4ff;border-color:rgba(138,180,255,.35);background:rgba(138,180,255,.1)}
+  .condBadge[data-stat="魅力"]{color:#f29bb5;border-color:rgba(242,155,181,.35);background:rgba(242,155,181,.1)}
+  .condBadge[data-stat="灵巧"]{color:#f0b45a;border-color:rgba(240,180,90,.35);background:rgba(240,180,90,.1)}
+  .condBadge[data-stat="勇气"]{color:#ff7a7f;border-color:rgba(255,122,127,.35);background:rgba(255,122,127,.1)}
+  .condBadge[data-stat="体贴"]{color:#82d6a8;border-color:rgba(130,214,168,.35);background:rgba(130,214,168,.1)}
+  .condKind{font-size:11px;color:var(--fg3);border:1px solid var(--line);padding:1px 7px;border-radius:8px;white-space:nowrap}
+  .condKind.hint{color:#d6c2ff;border-color:rgba(214,194,255,.3)}
+  .condKind.flow{color:#9fc3ff;border-color:rgba(159,195,255,.28)}
+  .condKind.fallback{color:#c4b28a;border-color:rgba(196,178,138,.3)}
+  .condScene{margin-left:auto;color:var(--fg3);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+  .condSnippet{background:#11151c;border-left:2px solid #2c3544;border-radius:0 6px 6px 0;padding:6px 10px;margin:6px 0;max-height:7.4em;overflow:hidden}
+  .condSnip + .condSnip{margin-top:6px;padding-top:6px;border-top:1px dashed #232a37}
+  .condSnip .msg{display:block;color:var(--fg3);font-size:10.5px;font-family:Consolas,"Cascadia Code",monospace;margin-bottom:1px}
+  .condSnip .txt{color:var(--fg);font-size:13px;line-height:1.65;white-space:pre-wrap}
+  .condNote{color:var(--fg3);font-size:12px;padding:5px 0;line-height:1.6}
+  .condRaw{color:var(--fg3);font-size:11.5px;font-family:Consolas,"Cascadia Code",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+  .condActions{display:flex;gap:8px;align-items:center;margin-top:7px}
+  .condOpen{font-size:12px;padding:4px 11px;border:1px solid var(--accent);border-radius:8px;color:#fff;background:rgba(224,71,76,.22)}
+  .condOpen:hover{background:var(--accent)}
+  .condCopy{font-size:11.5px;padding:3px 9px;border:1px solid var(--line);border-radius:8px;color:var(--fg2)}
+  .condCopy:hover{border-color:#3d4759;color:var(--fg)}
+  .condEmpty{padding:30px 4px;color:var(--fg3);font-size:13px;line-height:1.8}
+  .jumpBanner{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#1c2536;border:1px solid #34405a;border-left:3px solid var(--accent2);
+              border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:12.5px;color:var(--fg2)}
+  .jumpBanner b{color:var(--fg)}
+  .jumpBack{font-size:12px;padding:3px 10px;border:1px solid #3a465c;border-radius:8px;color:var(--fg);background:#141a24}
+  .jumpBack:hover{border-color:var(--accent2);color:#fff}
+  .jumpHit{background:rgba(240,160,75,.12);box-shadow:0 0 0 1px rgba(240,160,75,.55), inset 3px 0 0 var(--accent2);border-radius:6px;animation:jumpPulse 1.6s ease-out 1}
+  @keyframes jumpPulse{0%{background:rgba(240,160,75,.32)}100%{background:rgba(240,160,75,.12)}}
+  .tlCondHint{color:var(--accent2);font-size:11.5px;margin-left:6px;font-family:inherit;font-weight:400}
+  @media (max-width:800px){
+    #condWrap{padding:14px 12px 70px}
+    .condScene{max-width:100%;margin-left:0;flex-basis:100%}
+    #condQ{width:100%;max-width:none}
+    #condTools{width:100%}
+  }
 </style>
 </head>
 <body>
+<nav id="tabbar" aria-label="视图切换">
+  <button class="tabbtn on" id="tabRead" type="button">阅读</button>
+  <button class="tabbtn" id="tabCond" type="button">能力条件</button>
+</nav>
 <div id="app">
   <aside id="nav">
     <div id="brand">
@@ -293,12 +402,13 @@
         <div id="rsub"></div>
       </div>
       <div id="rnav">
+        <button class="chip" id="condBackChip" style="display:none" title="返回到能力条件列表">← 能力条件</button>
         <button class="navbtn" id="prevBtn" title="上一个场景（快捷键 [ ）">‹ 上一篇</button>
         <span id="rpos">— / —</span>
         <button class="navbtn" id="nextBtn" title="下一个场景（快捷键 ] ）">下一篇 ›</button>
         <button class="chip" id="modeChip"
                 title="时间线：按流程脚本的先后顺序显示，并标出选项的分支走向（默认）&#10;原序：按 .msg 文件里的原始顺序平铺显示">时间线</button>
-        <button class="chip" id="varToggle" title="名词表：统一设置 [fName] / [lName] / [group] 等占位符">名词表</button>
+        <button class="chip" id="varToggle" title="名词表：统一设置 [fName] / [lName] / [group]，并查看运行时变量的推断说明">名词表</button>
         <button class="chip" id="autoChip" title="读到底部自动进入下一篇">连续阅读</button>
       </div>
     </div>
@@ -310,6 +420,29 @@
     </div></div>
   </section>
 </div>
+<section id="condView" aria-label="能力条件">
+  <div id="condWrap">
+    <div id="condHead">
+      <div>
+        <h2>能力条件</h2>
+        <div id="condSub">按知识 / 魅力 / 灵巧 / 勇气 / 体贴快速查找受影响的对话与选项；点击条目可跳到完整上下文。</div>
+      </div>
+      <div id="condTools">
+        <input id="condQ" placeholder="搜索台词 / 场景 / 条件…" autocomplete="off">
+        <button class="chip" id="condCopyLink" type="button" title="复制当前筛选与选中条目的链接">复制本页链接</button>
+      </div>
+    </div>
+    <div id="condFilters">
+      <div class="condRow" id="condStatChips"></div>
+      <div class="condRow" id="condKindChips"></div>
+      <div class="condMetaRow">
+        <label class="condCheck"><input type="checkbox" id="condShowFallback"> 显示场景级判定（无直接台词）</label>
+        <span id="condCount"></span>
+      </div>
+    </div>
+    <div id="condList"></div>
+  </div>
+</section>
 <div id="toast"></div>
 
 <script>
@@ -339,6 +472,14 @@ const S = {
   mode:'timeline',     // 'timeline' (choice-aware, default) | 'raw' (file order)
   tlCache:new Map(),   // category -> timeline payload
   base:'../',
+  view:'read',         // 'read' | 'conditions'
+  jump:null,           // {scene, target:{scene,msg,src}, summary, entryId}
+  jumping:false,
+  condState:null,      // filters + scroll to restore when coming back from a jump
+  condTerms:null,      // raw condition alternative -> {summary, category, confidence}
+  condTermsPromise:null,
+  cond:{data:null, byId:new Map(), loaded:false, loading:null, error:null,
+        stat:'全部', kind:'全部', q:'', showFallback:false, active:null, scroll:0},
 };
 
 const $ = s => document.querySelector(s);
@@ -449,6 +590,505 @@ function updateLoading(box, got, total){
 }
 
 
+/* ------------------------------------------ view tabs + conditions data */
+
+function opGlyph(op){ return {'>=':'≥','<=':'≤','==':'=','!=':'≠'}[op] || op; }
+
+function parseQuery(s){
+  const out = {};
+  String(s || '').replace(/^\?/, '').split('&').forEach(part=>{
+    if(!part) return;
+    const i = part.indexOf('=');
+    const k = decodeURIComponent(i < 0 ? part : part.slice(0, i));
+    const v = decodeURIComponent((i < 0 ? '' : part.slice(i + 1)).replace(/\+/g, ' '));
+    out[k] = v;
+  });
+  return out;
+}
+function buildQuery(obj){
+  const parts = [];
+  Object.keys(obj || {}).forEach(k=>{
+    const v = obj[k];
+    if(v === undefined || v === null || v === '') return;
+    parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v)));
+  });
+  return parts.length ? '?' + parts.join('&') : '';
+}
+function getParams(){
+  try{ return parseQuery((typeof location !== 'undefined' && location.search) || ''); }
+  catch(e){ return {}; }
+}
+function setUrlParams(obj){
+  try{
+    const qs = buildQuery(obj);
+    const base = (typeof location !== 'undefined' && location.pathname) || '/';
+    if(typeof history !== 'undefined' && history.replaceState) history.replaceState(null, '', base + qs);
+    else if(typeof location !== 'undefined' && location.replace) location.replace(base + qs);
+  }catch(e){}
+}
+function urlWithParams(obj){
+  try{
+    const loc = (typeof location !== 'undefined') ? location : {};
+    const base = (loc.origin && loc.origin !== 'null' ? loc.origin : '') + (loc.pathname || '');
+    return base + buildQuery(obj);
+  }catch(e){ return buildQuery(obj); }
+}
+function copyPlain(txt, okMsg){
+  if(typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast(okMsg || ('已复制：' + txt)), ()=>toast(txt));
+  }else{
+    toast(txt);
+  }
+}
+
+function setTabState(view){
+  S.view = view;
+  const app = document.querySelector('#app');
+  const cv = document.querySelector('#condView');
+  if(app) app.classList.toggle('hidden', view === 'conditions');
+  if(cv) cv.classList.toggle('on', view === 'conditions');
+  const rt = document.querySelector('#tabRead');
+  const ct = document.querySelector('#tabCond');
+  if(rt) rt.classList.toggle('on', view !== 'conditions');
+  if(ct) ct.classList.toggle('on', view === 'conditions');
+  updateJumpBack();
+}
+
+function updateJumpBack(){
+  const b = document.querySelector('#condBackChip');
+  if(!b) return;
+  b.style.display = (S.jump && S.view === 'read') ? '' : 'none';
+}
+
+function initTabs(){
+  const rt = document.querySelector('#tabRead');
+  const ct = document.querySelector('#tabCond');
+  if(rt) rt.onclick = ()=>{
+    if(S.view === 'conditions'){
+      S.jump = null;
+      setTabState('read');
+      setUrlParams({});
+    }
+  };
+  if(ct) ct.onclick = ()=>{
+    if(S.view !== 'conditions'){
+      S.jump = null;
+      S.cond.scroll = 0;
+      showConditionsView(S.cond.active);
+    }
+  };
+  const bc = document.querySelector('#condBackChip');
+  if(bc) bc.onclick = ()=>backToConditions();
+}
+
+function condUrlParams(extra){
+  const c = S.cond;
+  const o = {view:'conditions'};
+  if(c.stat && c.stat !== '全部') o.stat = c.stat;
+  if(c.kind && c.kind !== '全部') o.kind = c.kind;
+  if(c.q) o.q = c.q;
+  if(c.showFallback) o.fallback = '1';
+  if(c.active) o.gate = c.active;
+  Object.keys(extra || {}).forEach(k=>{
+    if(extra[k] === undefined || extra[k] === null || extra[k] === '') delete o[k];
+    else o[k] = extra[k];
+  });
+  return o;
+}
+
+async function ensureCondData(){
+  if(S.cond.loaded || S.cond.data) return;
+  if(S.cond.loading) return S.cond.loading;
+  S.cond.loading = (async()=>{
+    try{
+      const data = await fetchJSON('data/conditions.json');
+      S.cond.data = data;
+      S.cond.byId = new Map((data.entries || []).map(e=>[e.id, e]));
+      S.cond.loaded = true;
+      S.cond.error = null;
+    }catch(e){
+      S.cond.error = String(e && e.message || e);
+    }finally{
+      S.cond.loading = null;
+    }
+  })();
+  return S.cond.loading;
+}
+
+function applyCondHint(line){
+  if(!line || !line.dataset) return;
+  const raw = line.dataset.raw || '';
+  const map = (typeof S !== 'undefined' && S.condTerms) || null;
+  const info = map && map[raw];
+  if(!info || !info.summary) return;
+  let span = line.querySelector ? line.querySelector('.tlCondHint') : null;
+  if(!span){
+    span = el('span', 'tlCondHint', ' ⟶ ' + info.summary);
+    span.title = '条件可读摘要（原始表达式保留在前）';
+    line.appendChild(span);
+  }else{
+    span.textContent = ' ⟶ ' + info.summary;
+  }
+}
+
+function annotateCondHints(root){
+  if(!root || !root.querySelectorAll) return;
+  let nodes = [];
+  try{ nodes = root.querySelectorAll('.tlCondLine,.tlDynCond'); }catch(e){ return; }
+  if(!nodes) return;
+  nodes.forEach(applyCondHint);
+}
+
+function ensureCondTerms(){
+  if(S.condTerms) return Promise.resolve(S.condTerms);
+  if(S.condTermsPromise) return S.condTermsPromise;
+  S.condTermsPromise = fetchJSON('data/condition-terms.json').then(d=>{
+    S.condTerms = (d && d.terms) || {};
+    annotateCondHints(document.querySelector('#inner'));
+    return S.condTerms;
+  }).catch(e=>{
+    S.condTerms = {};
+    return S.condTerms;
+  });
+  return S.condTermsPromise;
+}
+
+function makeCondChip(label, count, on, fn){
+  const b = el('button', 'condChip' + (on ? ' on' : ''));
+  b.type = 'button';
+  b.appendChild(document.createTextNode(label));
+  if(count !== undefined) b.appendChild(el('span', 'n', String(count)));
+  b.onclick = fn;
+  return b;
+}
+
+function renderCondCard(e){
+  const card = el('article', 'condCard' + (e.id === S.cond.active ? ' on' : ''));
+  card.tabIndex = 0;
+  card.dataset.id = e.id;
+  const head = el('div', 'condCardHead');
+  (e.stats || []).forEach(s=>{
+    const b = el('span', 'condBadge', s.name + ' ' + opGlyph(s.op) + ' ' + s.level);
+    b.dataset.stat = s.name;
+    head.appendChild(b);
+  });
+  const kindCls = e.kind === 'hint' ? 'hint' : (e.source === 'fallback' ? 'fallback' : 'flow');
+  const kindTxt = e.kind === 'hint' ? '等级提示' : (e.source === 'fallback' ? '流程判定 · 场景级' : '流程判定');
+  head.appendChild(el('span', 'condKind ' + kindCls, kindTxt));
+  head.appendChild(el('span', 'condScene', e.sceneTitle || e.scene));
+  card.appendChild(head);
+
+  if(e.snippets && e.snippets.length){
+    const sn = el('div', 'condSnippet');
+    e.snippets.slice(0, 3).forEach(s=>{
+      const d = el('div', 'condSnip');
+      if(s.msg) d.appendChild(el('span', 'msg', s.msg));
+      d.appendChild(el('span', 'txt', s.text || ''));
+      sn.appendChild(d);
+    });
+    card.appendChild(sn);
+  }else if(e.kind === 'flow'){
+    card.appendChild(el('div', 'condNote',
+      e.source === 'fallback'
+        ? '这条流程判定用于置位/清除标志或提前返回，没有直接的门槛台词；点「查看上下文」打开所属场景。'
+        : '这条流程判定没有可直接显示的台词摘录；点「查看上下文」打开所属场景。'));
+  }
+
+  const rawLine = e.kind === 'hint'
+    ? ('原文标记：' + e.raw)
+    : ('流程条件：' + e.raw + (e.flow ? '  ·  ' + e.flow.path + ':' + e.flow.line : ''));
+  const raw = el('div', 'condRaw', rawLine);
+  raw.title = rawLine;
+  card.appendChild(raw);
+
+  const actions = el('div', 'condActions');
+  const open = el('button', 'condOpen', '查看上下文 →');
+  open.type = 'button';
+  open.onclick = ev=>{ ev.stopPropagation(); jumpToEntry(e); };
+  const copy = el('button', 'condCopy', '复制链接');
+  copy.type = 'button';
+  copy.title = '复制直接打开该条上下文的链接';
+  copy.onclick = ev=>{
+    ev.stopPropagation();
+    copyPlain(urlWithParams({scene:e.scene, msg:e.target && e.target.msg,
+                             src:e.target && e.target.src, gate:e.id}), '已复制上下文链接');
+  };
+  actions.appendChild(open);
+  actions.appendChild(copy);
+  card.appendChild(actions);
+  card.onclick = ()=>jumpToEntry(e);
+  card.onkeydown = ev=>{
+    if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); jumpToEntry(e); }
+  };
+  return card;
+}
+
+function renderConditions(){
+  const data = S.cond.data;
+  const listEl = document.querySelector('#condList');
+  if(!listEl) return;
+  if(!data){
+    listEl.innerHTML = '';
+    listEl.appendChild(el('div', 'condEmpty',
+      '无法载入 data/conditions.json：' + (S.cond.error || '未知错误') +
+      '。请先运行 python tools/build_conditions.py。'));
+    return;
+  }
+  const c = S.cond;
+  const q = c.q.trim().toLowerCase();
+  const base = data.entries.filter(e=>{
+    if(e.source === 'fallback' && !c.showFallback) return false;
+    if(!q) return true;
+    const hay = [e.summary, e.raw, e.sceneTitle, e.kind,
+                 (e.statNames || []).join(' '),
+                 (e.snippets || []).map(s=>s.text).join(' '),
+                 e.flow ? e.flow.path : ''].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  const kindOk = e=>c.kind === '全部' || e.kind === c.kind;
+  const statOk = e=>c.stat === '全部' || (e.statNames || []).includes(c.stat);
+  const statCounts = {};
+  let statTotal = 0;
+  base.filter(kindOk).forEach(e=>{
+    statTotal++;
+    (e.statNames || []).forEach(s=>{ statCounts[s] = (statCounts[s] || 0) + 1; });
+  });
+  const kindCounts = {hint:0, flow:0};
+  base.filter(statOk).forEach(e=>{ kindCounts[e.kind] = (kindCounts[e.kind] || 0) + 1; });
+  const list = base.filter(e=>kindOk(e) && statOk(e));
+
+  const subEl = document.querySelector('#condSub');
+  if(subEl){
+    subEl.textContent = '按知识 / 魅力 / 灵巧 / 勇气 / 体贴快速查找受影响的对话与选项；共 ' +
+      data.stats.totalEntries + ' 条（等级提示 ' + data.stats.hintEntries +
+      ' · 流程判定 ' + data.stats.flowEntries + '，其中场景级 ' + data.stats.flowFallbackEntries +
+      ' 条）。等级提示来自消息原文；流程判定来自 .flow 的 GET_PC_PARAM_LV；条件摘要为可读辅助，原始表达式始终保留。';
+  }
+
+  const statEl = document.querySelector('#condStatChips');
+  if(statEl){
+    statEl.innerHTML = '';
+    statEl.appendChild(makeCondChip('全部', statTotal, c.stat === '全部', ()=>{
+      c.stat = '全部'; c.active = null; renderConditions(); setUrlParams(condUrlParams());
+    }));
+    (data.statsOrder || []).forEach(s=>{
+      statEl.appendChild(makeCondChip(s, statCounts[s] || 0, c.stat === s, ()=>{
+        c.stat = s; c.active = null; renderConditions(); setUrlParams(condUrlParams());
+      }));
+    });
+  }
+  const kindEl = document.querySelector('#condKindChips');
+  if(kindEl){
+    kindEl.innerHTML = '';
+    kindEl.appendChild(makeCondChip('全部', kindCounts.hint + kindCounts.flow, c.kind === '全部', ()=>{
+      c.kind = '全部'; c.active = null; renderConditions(); setUrlParams(condUrlParams());
+    }));
+    kindEl.appendChild(makeCondChip('等级提示', kindCounts.hint, c.kind === 'hint', ()=>{
+      c.kind = 'hint'; c.active = null; renderConditions(); setUrlParams(condUrlParams());
+    }));
+    kindEl.appendChild(makeCondChip('流程判定', kindCounts.flow, c.kind === 'flow', ()=>{
+      c.kind = 'flow'; c.active = null; renderConditions(); setUrlParams(condUrlParams());
+    }));
+  }
+  const fb = document.querySelector('#condShowFallback');
+  if(fb) fb.checked = !!c.showFallback;
+  const countEl = document.querySelector('#condCount');
+  if(countEl){
+    countEl.textContent = '显示 ' + list.length + ' / 共 ' + data.stats.totalEntries + ' 条' +
+      (c.showFallback ? '' : '（另有 ' + data.stats.flowFallbackEntries + ' 条场景级判定已收起）');
+  }
+  listEl.innerHTML = '';
+  if(!list.length){
+    listEl.appendChild(el('div', 'condEmpty',
+      '没有符合条件的条目。可以清空搜索、切换能力/类型，或勾选「显示场景级判定」。'));
+  }
+  const frag = document.createDocumentFragment();
+  list.forEach(e=>frag.appendChild(renderCondCard(e)));
+  listEl.appendChild(frag);
+  if(c.active){
+    const on = listEl.querySelector ? listEl.querySelector('.condCard.on') : null;
+    if(on && on.scrollIntoView) on.scrollIntoView({block:'center'});
+  }
+}
+
+function initCondView(){
+  const q = document.querySelector('#condQ');
+  if(q){
+    q.addEventListener('input', ()=>{
+      S.cond.q = q.value;
+      S.cond.active = null;
+      if(S.view === 'conditions'){ renderConditions(); setUrlParams(condUrlParams()); }
+    });
+  }
+  const fb = document.querySelector('#condShowFallback');
+  if(fb){
+    fb.addEventListener('change', ()=>{
+      S.cond.showFallback = fb.checked;
+      S.cond.active = null;
+      renderConditions();
+      setUrlParams(condUrlParams());
+    });
+  }
+  const cp = document.querySelector('#condCopyLink');
+  if(cp) cp.onclick = ()=>copyPlain(urlWithParams(condUrlParams()), '已复制当前列表链接');
+}
+
+async function showConditionsView(focusGate){
+  setTabState('conditions');
+  await ensureCondData();
+  if(focusGate){
+    S.cond.active = focusGate;
+    const e = S.cond.byId.get(focusGate);
+    if(e && e.source === 'fallback') S.cond.showFallback = true;
+    if(e && e.statNames && e.statNames.length && S.cond.stat !== '全部' &&
+       !e.statNames.includes(S.cond.stat)){
+      S.cond.stat = '全部';
+    }
+    if(e && S.cond.kind !== '全部' && S.cond.kind !== e.kind) S.cond.kind = '全部';
+    if(S.cond.q && e){
+      const hay = [e.summary, e.raw, e.sceneTitle, e.kind, (e.statNames || []).join(' '),
+                   (e.snippets || []).map(s=>s.text).join(' ')].join(' ').toLowerCase();
+      if(!hay.includes(S.cond.q.toLowerCase())) S.cond.q = '';
+    }
+  }
+  renderConditions();
+  const cv = document.querySelector('#condView');
+  if(cv){
+    if(S.cond.active){
+      const on = cv.querySelector ? cv.querySelector('.condCard.on') : null;
+      if(on && on.scrollIntoView) on.scrollIntoView({block:'center'});
+    }else if(S.cond.scroll){
+      cv.scrollTop = S.cond.scroll;
+    }
+  }
+  setUrlParams(condUrlParams());
+}
+
+function backToConditions(){
+  const st = S.condState || {};
+  if(st.stat !== undefined) S.cond.stat = st.stat;
+  if(st.kind !== undefined) S.cond.kind = st.kind;
+  if(st.q !== undefined) S.cond.q = st.q;
+  if(st.showFallback !== undefined) S.cond.showFallback = st.showFallback;
+  S.cond.scroll = st.scrollTop || 0;
+  const gate = (S.jump && S.jump.entryId) || st.gate || S.cond.active || '';
+  S.jump = null;
+  if(gate) S.cond.active = gate;
+  showConditionsView(gate);
+}
+
+/* --------------------------------------------------- jump / highlight */
+
+function findJumpEl(target){
+  const msg = target && target.msg;
+  if(!msg) return null;
+  let nodes = [];
+  try{ nodes = [...document.querySelectorAll('#inner [data-msg]')]; }catch(e){ return null; }
+  nodes = nodes.filter(n=>n.dataset && n.dataset.msg === msg);
+  if(!nodes.length) return null;
+  const src = target.src || '';
+  if(src){
+    const exact = nodes.find(n=>n.dataset.src === src);
+    if(exact) return exact;
+    const base = src.split('\\').pop();
+    const byBase = nodes.find(n=>String(n.dataset.src || '').split('\\').pop() === base);
+    if(byBase) return byBase;
+  }
+  return nodes[0];
+}
+
+function revealHiddenBranches(){
+  let changed = false;
+  document.querySelectorAll('#inner .tlBranchBody, #inner .tlBranchFold').forEach(n=>{
+    if(n.style && n.style.display === 'none'){ n.style.display = ''; changed = true; }
+  });
+  if(changed){
+    document.querySelectorAll('#inner .tlFoldToggle').forEach(t=>{
+      if(t.textContent) t.textContent = t.textContent.replace('▸','▾').replace('（点此展开）','（点此收起）');
+    });
+    document.querySelectorAll('#inner .tlRowMore').forEach(t=>{
+      if(t.textContent) t.textContent = t.textContent.replace('▸','▾');
+    });
+  }
+  return changed;
+}
+
+async function locateAndHighlight(target){
+  if(!target) return;
+  let node = findJumpEl(target);
+  if(!node && revealHiddenBranches()) node = findJumpEl(target);
+  if(!node && S.mode === 'timeline' && S.current){
+    S.mode = 'raw';
+    setModeChip();
+    S.jumping = true;
+    try{ await openScene(S.current, true); } finally { S.jumping = false; }
+    node = findJumpEl(target);
+    if(node) toast('时间线里未显示该条，已切到原序定位');
+  }
+  if(node){
+    node.classList.add('jumpHit');
+    if(node.scrollIntoView) node.scrollIntoView({block:'center'});
+  }else{
+    toast('未在当前场景定位到目标台词，已打开所属场景');
+  }
+}
+
+async function openContext(target, opts){
+  opts = opts || {};
+  if(!target || !target.scene) return;
+  const scene = target.scene;
+  S.jump = {scene, target:{scene, msg:target.msg || '', src:target.src || ''},
+            summary:opts.summary || '', entryId:opts.gate || ''};
+  S.jumping = true;
+  setTabState('read');
+  const meta = S.index.scenes.find(s=>s.id === scene);
+  if(meta){
+    if(S.cat !== meta.c || !isCatOpen(meta.c)) selectCategory(meta.c);
+    if(S.ch !== null) selectChapter(meta.c, null);
+  }
+  try{ await openScene(scene, true); } finally { S.jumping = false; }
+  setUrlParams({scene, msg:(target.msg || ''), src:(target.src || ''), gate:(opts.gate || '')});
+  await locateAndHighlight(S.jump.target);
+}
+
+async function jumpToEntry(e){
+  if(!e) return;
+  const cv = document.querySelector('#condView');
+  S.condState = {stat:S.cond.stat, kind:S.cond.kind, q:S.cond.q,
+                 showFallback:S.cond.showFallback, scrollTop:(cv && cv.scrollTop) || 0,
+                 gate:e.id};
+  S.cond.active = e.id;
+  await openContext(e.target, {summary:e.summary, gate:e.id});
+}
+
+async function applyInitialRoute(){
+  const p = getParams();
+  const gate = p.gate || null;
+  if(p.scene){
+    S.jump = {scene:p.scene, target:{scene:p.scene, msg:p.msg || '', src:p.src || ''},
+              summary:'', entryId:gate || ''};
+    S.jumping = true;
+    const meta = S.index.scenes.find(s=>s.id === p.scene);
+    if(meta){
+      if(S.cat !== meta.c || !isCatOpen(meta.c)) selectCategory(meta.c);
+      if(S.ch !== null) selectChapter(meta.c, null);
+    }
+    try{ await openScene(p.scene, true); } finally { S.jumping = false; }
+    await locateAndHighlight(S.jump.target);
+    return;
+  }
+  if(p.view === 'conditions' || gate){
+    if(p.stat) S.cond.stat = p.stat;
+    if(p.kind === 'hint' || p.kind === 'flow') S.cond.kind = p.kind;
+    S.cond.q = p.q || '';
+    S.cond.showFallback = p.fallback === '1';
+    await showConditionsView(gate);
+    return;
+  }
+  setTabState('read');
+}
+
+
 async function boot(){
   // The shell renders immediately; the index is small but show progress anyway
   // so a slow first paint never looks like a blank/broken page.
@@ -505,6 +1145,9 @@ async function boot(){
   }
   buildNav();
   selectCategory(index.categories[0].id);
+  initTabs();
+  initCondView();
+  await applyInitialRoute();
 }
 
 /** Update the mode chip's label / tooltip without re-rendering. */
@@ -766,19 +1409,43 @@ function varDisplay(name){
   return (v && v.value) ? v.value : '[' + name + ']';
 }
 
-/** Split text into literal / variable segments. */
+/** Split reader text into literal / named-variable / runtime-placeholder parts.
+ *  Raw dialogue is in d.t; d.c is the cleaned display text where [var N] became
+ *  ⟦label|raw⟧ and known engine tags (stats, names, icons) became readable text
+ *  or were hidden. Named variables [fName]/[lName]/[group] stay as-is. */
 const VAR_TAG = /\[([A-Za-z_][A-Za-z0-9_]*)\]/g;
+const TOKEN_RE = /\u27e6([^|\u27e7]+)\|([^\u27e7]+)\u27e7|\[([A-Za-z_][A-Za-z0-9_]*)\]/g;
 function tokenize(text){
   const parts = [];
   let last = 0, m;
-  VAR_TAG.lastIndex = 0;
-  while((m = VAR_TAG.exec(text)) !== null){
+  TOKEN_RE.lastIndex = 0;
+  while((m = TOKEN_RE.exec(text)) !== null){
     if(m.index > last) parts.push({ t:'lit', v:text.slice(last, m.index) });
-    parts.push({ t:'var', name:m[1] });
+    if(m[1] !== undefined) parts.push({ t:'rt', label:m[1], raw:m[2] });
+    else parts.push({ t:'var', name:m[3] });
     last = m.index + m[0].length;
   }
   if(last < text.length) parts.push({ t:'lit', v:text.slice(last) });
   return parts.length ? parts : [{ t:'lit', v:text }];
+}
+
+/** Reader markers -> plain readable text (search corpus, list previews). */
+function plainOf(text){
+  return (text || '').replace(/\u27e6([^|\u27e7]+)\|[^\u27e7]+\u27e7/g,
+                              (m, label) => '\u3014' + label + '\u3015');
+}
+
+/** Append literal text with every match wrapped in <mark> (search highlight). */
+function appendHighlighted(container, text, hlRx){
+  hlRx.lastIndex = 0;
+  let last = 0, m;
+  while((m = hlRx.exec(text)) !== null){
+    if(m[0] === ''){ hlRx.lastIndex++; continue; }
+    if(m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+    container.appendChild(el('mark', null, m[0]));
+    last = m.index + m[0].length;
+  }
+  if(last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
 }
 
 /** Render text into a node, honouring search highlight + variable chips. */
@@ -786,14 +1453,22 @@ function renderText(container, text, hlRx){
   for(const part of tokenize(text)){
     if(part.t === 'lit'){
       if(hlRx){
-        const bits = part.v.split(hlRx);
-        bits.forEach((b,i)=>{
-          if(i % 2) container.appendChild(el('mark',null,b));
-          else if(b) container.appendChild(document.createTextNode(b));
-        });
+        appendHighlighted(container, part.v, hlRx);
       }else if(part.v){
         container.appendChild(document.createTextNode(part.v));
       }
+    }else if(part.t === 'rt'){
+      const fallback = /^\u53d8\u91cf\d+$/.test(part.label);
+      const chip = el('span','rt' + (fallback ? ' fallback' : ''));
+      chip.dataset.raw = part.raw;
+      chip.dataset.label = part.label;
+      chip.textContent = part.label;
+      const rawTag = '[' + part.raw + ']';
+      chip.title = fallback
+        ? '运行时变量 ' + rawTag + '：用途未能确定（值随游戏状态变化）'
+        : '运行时变量 ' + rawTag + ' → ' + part.label + '（用途由上下文推断，值随游戏状态变化）';
+      chip.onclick = ev => { ev.stopPropagation(); toast(rawTag + ' → ' + part.label); };
+      container.appendChild(chip);
     }else{
       const value = (S.vars[part.name] && S.vars[part.name].value) || '';
       const chip = el('span','var' + (value ? '' : ' undef'));
@@ -887,6 +1562,35 @@ function buildVarPanel(){
     row.appendChild(clr);
     wrap.appendChild(row);
   }
+
+  // What the runtime tags in the script mean (inferred by tools/tag_infer.py).
+  const guide = (S.index && S.index.tagGuide) || [];
+  if(guide.length){
+    wrap.appendChild(el('h3','sub','运行时变量与标签 — 自动推断'));
+    wrap.appendChild(el('div','tip',
+      '脚本里的 [var N] 等占位符在游戏运行时才填入具体数值或文字。阅读器按所在句子推断用途'+
+      '（金额、次数、礼物名…），正文里显示为可悬停的小标签；无法判断时显示「变量N」。'+
+      '能力名、芳泽的名字等已知标签已直接显示为可读文字，图标与 UI 标记已隐藏。'));
+    for(const g of guide){
+      if(g.tag === 'fName / lName / group') continue;
+      const row = el('div','tagRow');
+      const head = el('div','tagHead');
+      head.appendChild(el('code',null,g.raw));
+      head.appendChild(el('span','tagCnt',(g.count||0)+' 处'));
+      row.appendChild(head);
+      row.appendChild(el('div','tagMeaning', g.meaning));
+      if(g.tag === 'var'){
+        const extra = [];
+        if(g.inferred !== undefined) extra.push('已推断 '+g.inferred+' 处');
+        if(g.fallback) extra.push('无法判断 '+g.fallback+' 处');
+        if(g.labels && g.labels.length){
+          extra.push('高频用途：' + g.labels.slice(0,10).map(x=>x.n+' '+x.c).join('、'));
+        }
+        if(extra.length) row.appendChild(el('div','tagLabels', extra.join('；')));
+      }
+      wrap.appendChild(row);
+    }
+  }
   return wrap;
 }
 
@@ -969,14 +1673,17 @@ function dlgNode(d, rx, fallbackSrc, single, idx){
   const who= isSel ? '选项' : (single ? '单项确认' : d.s);
   wrap.appendChild(el('div','who', (!isSel && d.s==='旁白' && !single) ? '旁白' : who));
   const say=el('div','say');
-  if(d.t){
-    renderText(say, d.t, rx);
+  const display = (d.c !== undefined) ? d.c : d.t;
+  if(display){
+    renderText(say, display, rx);
   }else{
     say.className='say emptyLine';
     say.textContent='（原文为空）';
   }
   wrap.appendChild(say);
   const srcFile = d.f || fallbackSrc || '';
+  wrap.dataset.msg = d.i || '';
+  if(srcFile) wrap.dataset.src = srcFile;
   const ref = el('div','ref','ID '+d.i+(d.k==='sel'?'  (选项)':''));
   ref.style.cursor='pointer';
   ref.title='点击复制「来源文件 + 消息 ID」，便于回到 .msg 原文核对';
@@ -989,9 +1696,10 @@ function dlgNode(d, rx, fallbackSrc, single, idx){
   return wrap;
 }
 
-/** Options of a selection dialog: its `t` is one option per line. */
+/** Options of a selection dialog: one option per line, in readable text. */
 function optionsOf(d){
-  return (d.t||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const src = (d.c !== undefined) ? d.c : (d.t || '');
+  return plainOf(src).split('\n').map(s=>s.trim()).filter(Boolean);
 }
 
 /** A "you can still keep reading" marker for a branch that only adds text. */
@@ -1056,6 +1764,98 @@ function commonSuffixLen(seqs){
   return n;
 }
 
+/** A collapsible list of raw flow conditions. The raw expressions are only
+ *  inserted into the DOM after the user clicks, so the default reading view
+ *  never shows condition code. */
+function condToggle(host, conds){
+  const btn = el('button','tlCondToggle','显示条件');
+  btn.type = 'button';
+  let list = null;
+  btn.onclick = ev => {
+    ev.stopPropagation();
+    if(!list){
+      list = el('div','tlCondList');
+      list.style.display = 'none';
+      conds.forEach(c => {
+        const line = el('div','tlCondLine', '⎇ ' + c);
+        line.dataset.raw = c;
+        list.appendChild(line);
+      });
+      // Insert right below the branch header (not at the bottom of a long branch).
+      host.insertBefore(list, host.children[1] || null);
+      if(typeof S !== 'undefined' && S.condTerms){
+        for(const line of list.children) applyCondHint(line);
+      }else if(typeof fetchJSON === 'function' && typeof S !== 'undefined'){
+        ensureCondTerms().then(()=>annotateCondHints(list));
+      }
+    }
+    const open = list.style.display !== 'none';
+    list.style.display = open ? 'none' : '';
+    btn.textContent = open ? '显示条件' : '收起条件';
+  };
+  return btn;
+}
+
+/** Game-state conditions the timeline builder could not resolve. Collapsed to
+ *  a count by default; the raw expressions are rendered only after a click. */
+function buildDynBox(dyn, note){
+  const box = el('div','tlDyn');
+  if(note) box.appendChild(el('div','tlDynHead tlDynNote', note));
+  if(dyn && dyn.length){
+    const head = el('div','tlDynHead tlDynToggle');
+    head.style.cursor = 'pointer';
+    const label = open => (open ? '▾ ' : '▸ ') + '游戏状态条件 ' + dyn.length + ' 条' +
+                                (open ? '（点此收起）' : '（点此查看）');
+    head.textContent = label(false);
+    let list = null;
+    head.onclick = () => {
+      if(!list){
+        list = el('div','tlDynList');
+        list.style.display = 'none';
+        dyn.forEach(c => {
+          const line = el('div','tlDynCond','⎇ ' + c);
+          line.dataset.raw = c;
+          list.appendChild(line);
+        });
+        box.appendChild(list);
+        if(typeof S !== 'undefined' && S.condTerms){
+          for(const line of list.children) applyCondHint(line);
+        }else if(typeof fetchJSON === 'function' && typeof S !== 'undefined'){
+          ensureCondTerms().then(()=>annotateCondHints(list));
+        }
+      }
+      const open = list.style.display !== 'none';
+      list.style.display = open ? 'none' : '';
+      head.textContent = label(!open);
+    };
+    box.appendChild(head);
+  }
+  return box;
+}
+
+/** Does this timeline item (or anything nested in it) lead to a dialog or a
+ *  choice? Pure game-state routing branches that lead nowhere add no reading
+ *  content and are omitted from the default view. */
+function timelineHasContent(node){
+  if(typeof node === 'number') return true;
+  if(Array.isArray(node)) return node.some(timelineHasContent);
+  if(!node || typeof node !== 'object') return false;
+  if(node.sel !== undefined) return true;
+  if(node.branches){
+    if(node.varMsg !== null && node.varMsg !== undefined) return true;
+    return node.branches.some(timelineHasContent);
+  }
+  return false;
+}
+
+/** Append a rendered timeline item, expanding an inline (not-a-fork) result. */
+function appendTimelineItem(parent, item, scene, rx, fallbackSrc){
+  const n = timelineNode(item, scene, rx, fallbackSrc);
+  if(!n) return;
+  if(n.__inline){ renderTimeline(n.__inline, parent, scene, rx, fallbackSrc); return; }
+  parent.appendChild(n);
+}
+
 /**
  * Render one timeline item.
  *   int             -> a dialog
@@ -1083,6 +1883,8 @@ function timelineNode(item, scene, rx, fallbackSrc){
 
     const box = el('div','tlSelect');
     box.dataset.idx = String(item.sel);
+    box.dataset.msg = d.i || '';
+    if(d.f || fallbackSrc) box.dataset.src = d.f || fallbackSrc;
     box.appendChild(el('div','tlSelectHead','选择 '+opts.length+' 项'));
     opts.forEach((o,i)=>{
       const row=el('div','tlOpt');
@@ -1133,25 +1935,22 @@ function timelineNode(item, scene, rx, fallbackSrc){
     const tailLen = forks ? commonSuffixLen(branches) : 0;
     const tail = tailLen ? branches[0].slice(branches[0].length-tailLen) : [];
 
-    const box = el('div','tlBranch');
-    if(soloState){
-      // one state condition, one continuation: show it compactly, and let the
-      // condition itself be revealed on demand
-      const head = el('div','tlBranchHead tlSoloHead');
-      head.textContent = '⎇ 条件分支 ▸';
-      head.style.cursor='pointer';
-      const condLine = el('div','tlSoloCond', item.cond);
-      condLine.style.display='none';
-      head.onclick=()=>{
-        const open = condLine.style.display!=='none';
-        condLine.style.display = open ? 'none' : '';
-        head.textContent = open ? '⎇ 条件分支 ▸' : '⎇ 条件分支 ▾';
-      };
-      box.appendChild(head);
-      box.appendChild(condLine);
-    }else{
-      box.appendChild(el('div','tlBranchHead','⎇ '+item.cond));
+    // A state branch that leads to no dialog and no choice anywhere is pure
+    // control flow (it only decides which empty path to take). Showing it as an
+    // empty box / condition label is exactly the noise this view should hide.
+    if(!structured && !timelineHasContent(branches) && !timelineHasContent(tail)){
+      return null;
     }
+
+    const box = el('div','tlBranch');
+    const head = el('div','tlBranchHead' + (soloState ? ' tlSoloHead' : ''));
+    let title;
+    if(soloState) title = '⎇ 条件分支';
+    else if(structured) title = '⎇ 选择分支';
+    else title = '⎇ 条件分支（' + branches.length + ' 个分支）';
+    head.appendChild(el('span','tlBranchTitle', title));
+    if(item.cond) head.appendChild(condToggle(box, conds));
+    box.appendChild(head);
 
     const rowsHost = foldRows ? el('div','tlBranchFold') : box;
 
@@ -1160,24 +1959,31 @@ function timelineNode(item, scene, rx, fallbackSrc){
       const cond  = conds[bi] || '';
 
       const knownOpt = (value!==null && opts[value]!==undefined);
+      const isElse = cond === 'else' ||
+        (bi === branches.length - 1 && /(?:^| \/ )else$/.test(item.cond || ''));
       let label;
-      if(knownOpt){
-        label = '选「'+opts[value]+'」';
-      }else if(structured && value!==null){
-        label = '选第 '+(value+1)+' 项';
-      }else if(cond==='else' || (structured && opts.length && bi>=opts.length)){
-        label = '其他选择';          // the remaining options fall through here
-      }else if(structured){
-        label = '其他情况';
+      if(structured){
+        if(knownOpt){
+          label = '选「'+opts[value]+'」';
+        }else if(value!==null){
+          label = '选第 '+(value+1)+' 项';
+        }else if(isElse || (opts.length && bi>=opts.length)){
+          label = '其他选择';        // the remaining options fall through here
+        }else{
+          label = '其他情况';
+        }
+      }else if(isElse){
+        label = '否则';
+      }else if(branches.length === 1){
+        label = '条件成立时';
       }else{
-        label = '满足 '+(cond||'?');   // game-state condition, show it verbatim
+        label = '条件 ' + (bi + 1);
       }
 
       const row = el('div','tlBranchRow');
       const head = el('div','tlBranchCond');
       head.appendChild(el('span','tlArrow','→ '));
       head.appendChild(el('span','tlBranchLabel', label));
-      if(cond && !soloState){ head.appendChild(el('span','tlBranchCondText','  ('+cond+')')); }
       row.appendChild(head);
 
       // Build the body first: whether this row may be collapsed depends on what
@@ -1188,8 +1994,7 @@ function timelineNode(item, scene, rx, fallbackSrc){
         body.appendChild(joinNote(tailLen ? '（直接进入下面的后续）' : '（此分支没有额外台词）'));
       }else{
         shown.forEach(it=>{
-          const n = timelineNode(it, scene, rx, fallbackSrc);
-          if(n) body.appendChild(n);
+          appendTimelineItem(body, it, scene, rx, fallbackSrc);
         });
       }
       row.appendChild(body);
@@ -1240,8 +2045,7 @@ function timelineNode(item, scene, rx, fallbackSrc){
       const join = el('div','tlJoin');
       join.appendChild(el('div','tlJoinHead','↓ 各分支在此汇合，后续相同'));
       tail.forEach(it=>{
-        const n = timelineNode(it, scene, rx, fallbackSrc);
-        if(n) join.appendChild(n);
+        appendTimelineItem(join, it, scene, rx, fallbackSrc);
       });
       box.appendChild(join);
     }
@@ -1301,17 +2105,13 @@ function countRefs(node, n, out){
  *  inlining path). */
 function renderTimeline(items, parent, scene, rx, fallbackSrc){
   items.forEach(item=>{
-    const n = timelineNode(item, scene, rx, fallbackSrc);
-    if(!n) return;
-    if(n.__inline){                      // not a real fork: splice it in place
-      renderTimeline(n.__inline, parent, scene, rx, fallbackSrc);
-      return;
-    }
-    parent.appendChild(n);
+    appendTimelineItem(parent, item, scene, rx, fallbackSrc);
   });
 }
 
 async function openScene(sid,scrollTop){
+  if(!S.jumping && S.jump && S.jump.scene !== sid) S.jump = null;
+  updateJumpBack();
   S.current=sid;
   S.autoArmed=false;
   document.querySelectorAll('.sc').forEach(r=>r.classList.toggle('on',r.dataset.id===sid));
@@ -1386,6 +2186,15 @@ async function openScene(sid,scrollTop){
   });
 
   inner.innerHTML='';                 // clears the loading spinner
+  if(S.jump && S.jump.scene === sid){
+    const jb=el('div','jumpBanner');
+    jb.appendChild(el('span',null, S.jump.summary ? ('来自「能力条件」：'+S.jump.summary) : '来自「能力条件」'));
+    const back=el('button','jumpBack','← 返回能力条件');
+    back.type='button';
+    back.onclick=()=>backToConditions();
+    jb.appendChild(back);
+    inner.appendChild(jb);
+  }
   if(varPanelOpen) inner.appendChild(buildVarPanel());
   const title=el('div','sceneTitle',meta.chl+' · '+meta.l);
   inner.appendChild(title);
@@ -1403,12 +2212,7 @@ async function openScene(sid,scrollTop){
       inner.appendChild(n);
     });
     if(tl.dyn && tl.dyn.length){
-      const box=el('div','tlDyn');
-      box.appendChild(el('div','tlDynHead','条件分支（由游戏状态决定，无法静态展开）'));
-      tl.dyn.forEach(c=>{
-        box.appendChild(el('div','tlDynCond', '⎇ '+c));
-      });
-      inner.appendChild(box);
+      inner.appendChild(buildDynBox(tl.dyn, null));
     }
     if(dropped){
       inner.appendChild(el('div','tlDynNote',
@@ -1416,19 +2220,9 @@ async function openScene(sid,scrollTop){
     }
   }else{
     if(S.mode==='timeline' && tl && stat.total && !resolvable){
-      const box=el('div','tlDyn');
-      box.appendChild(el('div','tlDynHead',
-        '本场景的流程脚本与文本编号对不上（'+stat.ok+'/'+stat.total+' 条引用落在范围内），已退回按文件原序显示。'));
-      if(tl.dyn && tl.dyn.length){
-        box.appendChild(el('div','tlDynHead','流程里出现的条件：'));
-        tl.dyn.slice(0,20).forEach(c=>{
-          box.appendChild(el('div','tlDynCond','⎇ '+c));
-        });
-        if(tl.dyn.length>20){
-          box.appendChild(el('div','tlDynCond','… 等共 '+tl.dyn.length+' 条'));
-        }
-      }
-      inner.appendChild(box);
+      const note = '本场景的流程脚本与文本编号对不上（'+stat.ok+'/'+stat.total+
+                   ' 条引用落在范围内），已退回按文件原序显示。';
+      inner.appendChild(buildDynBox(tl.dyn || [], note));
     }
     for(const d of scene.dlg){
       inner.appendChild(dlgNode(d, rx, fallbackSrc));
@@ -1495,6 +2289,10 @@ $('#varToggle').onclick=()=>toggleVarPanel();
 
 $('#readBody').addEventListener('scroll',()=>{
   if(!S.auto) return;
+  // A jump from the conditions tab must stay on the target scene: scrolling
+  // the target into view can land near the end and would otherwise turn the
+  // page before the user has read the context.
+  if(S.jump) return;
   const box=$('#readBody');
   // Turn the page only once the reader has actually reached the very bottom,
   // i.e. after the end spacer has been scrolled through. The generous
@@ -1528,7 +2326,7 @@ async function buildCorpus(){
     const p=await loadCategory(c.id);
     for(const sid in p){
       const sc=p[sid];
-      sc.dlg.forEach((d,i)=>corpus.push({sid,i,s:d.s,t:d.t,meta:S.index.scenes.find(x=>x.id===sid)}));
+      sc.dlg.forEach((d,i)=>corpus.push({sid,i,s:d.s,t:d.t,c:d.c,meta:S.index.scenes.find(x=>x.id===sid)}));
     }
   }
   S.fullCache=corpus;
@@ -1541,14 +2339,19 @@ async function deepSearch(q){
   const needle=q.toLowerCase();
   const hits=new Map();
   for(const row of corpus){
-    // match the raw placeholder text and the value the user defined for it
+    // Match readable text, named-variable substitutions, and the raw text (so
+    // modders can still search for an original tag like [var 0]).
     if(row.tlower === undefined){
-      row.tlower = row.t.toLowerCase();
+      const disp = row.c !== undefined ? plainOf(row.c) : row.t;
+      row.tlower = disp.toLowerCase();
       row.slower = row.s.toLowerCase();
-      row.vlower = applyVar(row.t).toLowerCase();
+      row.vlower = applyVar(disp).toLowerCase();
+      row.rawlower = row.t.toLowerCase();
     }
-    if(row.tlower.includes(needle) || row.slower.includes(needle) || row.vlower.includes(needle)){
-      if(!hits.has(row.sid)) hits.set(row.sid,{n:0,meta:row.meta,first:row.t});
+    if(row.tlower.includes(needle) || row.slower.includes(needle) ||
+       row.vlower.includes(needle) || row.rawlower.includes(needle)){
+      if(!hits.has(row.sid)) hits.set(row.sid,{n:0,meta:row.meta,
+        first: plainOf(row.c !== undefined ? row.c : row.t)});
       const h=hits.get(row.sid); h.n++;
     }
   }

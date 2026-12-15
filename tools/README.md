@@ -27,9 +27,13 @@ _staging/decompiled/*.msg + *.msg.h          消息文本 + 索引表
       ▼
 _staging/flow/*.flow                         流程与分支结构
       │
-      ├─ build_script.py   → P5R_对话脚本/*.txt
-      ├─ build_timeline.py → _staging/timeline.json
-      └─ build_reader.py   → reader/data/*.json
+      ├─ build_script.py    → P5R_对话脚本/*.txt
+      ├─ build_timeline.py  → _staging/timeline.json
+      ├─ build_reader.py    → reader/data/*.json
+      └─ build_conditions.py → reader/data/conditions.json + condition-terms.json
+               │
+               ├─ tag_infer.py        —— 推断 [var N] 等标签用途
+               └─ condition_infer.py  —— 推断条件可读摘要 / flag 位段 / 条件词典
 ```
 
 `_staging/` 已在 `.gitignore` 中排除：它是中间产物，体积大（约 144 MB）且可由上述
@@ -70,12 +74,21 @@ cd ..\batch_flow && dotnet build -c Release
 | `build_script.py` | 把 `.msg` 结构化成可读剧本；清理排版/立绘/语音标签；定义 `SPEAKER_FIXES` 译名修正表 | `P5R_对话脚本/` |
 | `build_timeline.py` | 从 `.flow` 解析出选项分支与汇合点 | `_staging/timeline.json` |
 | `build_reader.py` | 把 `.msg` + timeline 组织成「分类 → 章节 → 场景」，并**保留每条消息**（否则索引会错位） | `reader/data/` |
+| `tag_infer.py` | 推断 `[var N]` 等运行时变量与引擎标签的真实用途；输出阅读器标记文本与纯文本呈现（见 [变量与引擎标签说明](../docs/VARIABLES.md)） | 被 build_script/build_reader import |
+| `analyze_tags.py` | 标签统计 / 按标签抽样 / 生成逐条审计报告（`--write-report` → `_staging/tag_inference.json`） | 报告文件 |
+| `condition_infer.py` | 条件可读摘要、68 个函数说明、Flag Section 0–5 / 全局编号 / 社区标注（读取 `flag_names.json`；约 30 个 `FLAG_NAMES` 中文精选名）与未解清单（见 [流程条件语义](../docs/CONDITIONS.md)） | 被 build_conditions / analyze_conditions 使用 |
+| `flag_names.json` | 转存的社区 flag 映射（7,806 个 id / 4,941 个名字；内含来源、版本、许可与归属元数据，来自 P5FlagComparer v1.4；Potentially Unused 不展示） | 数据文件，由 `condition_infer.py` 读取 |
+| `build_conditions.py` | 从消息 `[stLvLabel]` 与 `.flow` 的 `GET_PC_PARAM_LV` 构建「能力条件」索引；生成可读条件摘要 | `reader/data/conditions.json`、`condition-terms.json` |
+| `analyze_conditions.py` | 全量扫描 `.flow` 与时间线，输出条件函数、flag 位段、日期参数、未解项报告 | `_staging/condition_report.json` |
 
 **执行顺序有要求**：`build_timeline.py` 必须在 `build_reader.py` 之前，
 因为后者要读 `_staging/timeline.json` 生成 `reader/data/timeline/`。
+`build_conditions.py` 在 `build_reader.py` 之后运行；它读 `reader/data/`，流程判定部分还需要
+`_staging/flow` 与 `.msg.h`。完整步骤见 [从零开始提取数据](../docs/EXTRACTION.md)。
 
 `build_reader.py` 会 import `build_script.py`，两者共用同一份 `SPEAKER_FIXES`，
 所以纯文本剧本与阅读器的译名修正规则不会走样。
+两者也都 import 同目录的 `tag_infer.py`，保证阅读器和纯文本对变量/标签的呈现一致。
 
 ### 译名修正（幂等，可重复跑）
 
@@ -93,7 +106,11 @@ cd ..\batch_flow && dotnet build -c Release
 | 文件 | 作用 |
 | --- | --- |
 | `find_speaker_anomalies.py` | 排查说话人标签的异常（当初就是靠它发现「礼司」的） |
-| `reference/` | 为理解格式而收录的上游文档与关键源码（版权属上游） |
+| `test_tag_infer.py` | 标签推断规则 + 数据不变量（37 项） |
+| `test_conditions.py` | 条件摘要规则 + 能力条件数据不变量（91 项） |
+| `test_tag_render.js` | 前端运行时占位标签渲染（17 项） |
+| `verify_reader_ui.js` | 无头 Chrome/Edge 真实浏览器验证（66 项 + 截图，不依赖 Playwright；含能力条件 tab 与跳转/深链） |
+| `reference/` | 为理解格式而收录的上游文档与关键源码；**仅本地保留、不入库**（版权属上游） |
 
 ### 发布后的验证
 
@@ -112,13 +129,17 @@ node tools/verify_published.js <下载目录>
 
 ## 自检
 
-改完阅读器或数据后建议跑一遍，四条都是无依赖的 Node 脚本：
+改完阅读器或数据后，在仓库根目录跑一遍（Python 脚本用标准库；Node 脚本无 npm 依赖）：
 
 ```powershell
-node test_nav_toggle.js       # 左侧导航展开/收起逻辑（26 项）
-node test_timeline_render.js  # 时间线渲染逻辑：分支、折叠、索引对齐（71 项）
-node test_scene_load.js       # 真实执行 boot() + openScene()（13 项）
-node verify_timeline_e2e.js   # 用真实数据全量验证
+python tools/test_tag_infer.py      # 标签推断 + 数据不变量（37 项）
+python tools/test_conditions.py     # 条件摘要 + 能力条件数据（91 项）
+node tools/test_tag_render.js       # 占位标签渲染（17 项）
+node tools/test_nav_toggle.js       # 左侧导航展开/收起逻辑（26 项）
+node tools/test_timeline_render.js  # 时间线渲染逻辑：分支、折叠、条件收起、索引对齐（96 项）
+node tools/test_scene_load.js       # 真实执行 boot() + openScene()（13 项）
+node tools/verify_timeline_e2e.js   # 用真实数据全量验证：条件默认隐藏、选项零隐藏
+node tools/verify_reader_ui.js      # 真实浏览器（需要本机 Chrome 或 Edge）+ 截图到 _staging/screenshots/
 ```
 
 **`test_scene_load.js` 值得单独说明。** 它会用一套 mock DOM 与读本地文件的
@@ -142,6 +163,14 @@ node verify_timeline_e2e.js   # 用真实数据全量验证
 - **没有任何选项被折叠隐藏**
 - **没有任何「选择 1 项」这种假选择**
 - `{sel: n}` 引用必须落在真的是 `sel` 的对话上（编号对齐判据）
+- **默认视图可见的原始条件表达式为 0**；点击分支的「显示条件」后原文能展开
+- 无法静态展开的 `dyn` 条件默认不进入 DOM，点击「游戏状态条件」后才生成、条数一致
+- 纯路由、无台词/无选项的空状态分支不会渲染成空盒子
+
+`verify_reader_ui.js` 会起一个临时静态服务器 + 无头 Chrome/Edge（CDP），实际打开
+阅读器并检查：变量小标签、选项可见、条件点击展开/收起、dyn 折叠、名词表与标签说明、
+原序/时间线切换、`[fName]` 就地编辑与预览刷新、全文搜索、能力条件 tab（筛选/搜索/跳转高亮/
+返回恢复/场景级判定开关/深链）、展开条件旁的可读摘要、控制台零报错。
 
 这几条都是实际踩过的坑：曾经因为「按比例判断编号是否对齐」，
 导致 682 个场景的时间线**指向了完全无关的台词**——引用碰巧落在数组范围内，

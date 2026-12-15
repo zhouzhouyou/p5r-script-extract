@@ -128,58 +128,58 @@
     «ID HELP_ITEM_31  对话»
 
 【选项】MSG_GEN_SEL
-    ▸ [itemIcon 8 0 0 31][var 0]
-    ▸ [itemIcon 8 0 0 31][var 1]
-    ▸ [itemIcon 8 0 0 31][var 2]
-    ▸ [itemIcon 8 0 0 31][var 3]
-    ▸ [itemIcon 8 0 0 31][var 4]
-    ▸ [itemIcon 8 0 0 31][var 5]
-    ▸ [itemIcon 8 0 0 31][var 6]
-    ▸ [itemIcon 8 0 0 31][var 7]
-    ▸ [itemIcon 8 0 0 31][var 8]
-    ▸ [itemIcon 8 0 0 31][var 9]
-    ▸ [itemIcon 8 0 0 31][var 10]
-    ▸ [itemIcon 8 0 0 31][var 11]
-    ▸ [itemIcon 8 0 0 31][var 12]
-    ▸ [itemIcon 8 0 0 31][var 13]
-    ▸ [itemIcon 8 0 0 31][var 14]
-    ▸ [itemIcon 8 0 0 31][var 15]
-    ▸ [itemIcon 8 0 0 31][var 16]
-    ▸ [itemIcon 8 0 0 31][var 17]
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
     «ID MSG_GEN_SEL  选项»
 
 【选项】MSG_GEN_SEL_KAI
-    ▸ [itemIcon 8 0 0 31][var 0]
-    ▸ [itemIcon 8 0 0 31][var 1]
-    ▸ [itemIcon 8 0 0 31][var 2]
-    ▸ [itemIcon 8 0 0 31][var 3]
-    ▸ [itemIcon 8 0 0 31][var 4]
-    ▸ [itemIcon 8 0 0 31][var 5]
-    ▸ [itemIcon 8 0 0 31][var 6]
-    ▸ [itemIcon 8 0 0 31][var 7]
-    ▸ [itemIcon 8 0 0 31][var 8]
-    ▸ [itemIcon 8 0 0 31][var 9]
-    ▸ [itemIcon 8 0 0 31][var 10]
-    ▸ [itemIcon 8 0 0 31][var 11]
-    ▸ [itemIcon 8 0 0 31][var 12]
-    ▸ [itemIcon 8 0 0 31][var 13]
-    ▸ [itemIcon 8 0 0 31][var 14]
-    ▸ [itemIcon 8 0 0 31][var 15]
-    ▸ [itemIcon 8 0 0 31][var 16]
-    ▸ [itemIcon 8 0 0 31][var 17]
-    ▸ [itemIcon 8 0 0 31][var 18]
-    ▸ [itemIcon 8 0 0 31][var 19]
-    ▸ [itemIcon 8 0 0 31][var 20]
-    ▸ [itemIcon 8 0 0 31][var 21]
-    ▸ [itemIcon 8 0 0 31][var 22]
-    ▸ [itemIcon 8 0 0 31][var 23]
-    ▸ [itemIcon 8 0 0 31][var 24]
-    ▸ [itemIcon 8 0 0 31][var 25]
-    ▸ [itemIcon 8 0 0 31][var 26]
-    ▸ [itemIcon 8 0 0 31][var 27]
-    ▸ [itemIcon 8 0 0 31][var 28]
-    ▸ [itemIcon 8 0 0 31][var 29]
-    ▸ [itemIcon 8 0 0 31][var 30]
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
+    ▸ 〔道具名〕
     «ID MSG_GEN_SEL_KAI  选项»
 
 【摩尔加纳】怎么……你不洗哦。
@@ -287,7 +287,7 @@
     «ID MSG_Kawakami_OrderNGTime  对话»
 
 【摩尔加纳】所以呢，你要怎么办？
-    家务代理的价钱是[var 18]元。
+    家务代理的价钱是〔金额〕元。
     «ID MSG_Kawakami_Money  对话»
 
 【摩尔加纳】所以呢，你要怎么办？
@@ -343,7 +343,7 @@
     «ID MSG_DispKawakami_NotMax0  对话»
 
 【川上　贞代】好吧……那就向您收取费用……
-    [var 19]元哦！
+    〔金额〕元哦！
     «ID MSG_DispKawakami_NotMax0_2  对话»
 
 【川上　贞代】感谢惠顾……
@@ -352,7 +352,7 @@
     «ID MSG_DispKawakami_NotMax0_3  对话»
 
 【川上　贞代】就算下班了，
-    价钱也一样是[var 19]元。
+    价钱也一样是〔金额〕元。
     «ID MSG_DispKawakami_NotMax0_4  对话»
 
 【川上　贞代】虽然我已经辞了这份工作，但毕竟是你的请求嘛。

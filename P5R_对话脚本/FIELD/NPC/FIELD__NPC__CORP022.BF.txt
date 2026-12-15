@@ -302,9 +302,9 @@
     现在的自己能问出她的烦恼吗……
     «ID MND_YOSIZAWA_COOP_R03_01  对话»
 
-〔旁白〕但凭现在的[stIcon 4][stLabel 4]
+〔旁白〕但凭现在的体贴
     应该无法问出霞的烦恼吧……
-    如果有[stLvLabel 4 4]程度的[stIcon 4][stLabel 4]，
+    如果有等级4程度的体贴，
     霞应该就会说出烦恼了……
     «ID MND_YOSIZAWA_COOP_R03_02  对话»
 
@@ -313,7 +313,7 @@
     那个，下次再麻烦你了……！
     «ID MSG_YOSIZAWA_COOP_R03_03  对话»
 
-〔旁白〕凭借着无比的[stIcon 4][stLabel 4]，
+〔旁白〕凭借着无比的体贴，
     应该可以舒缓霞紧张的心情，问出她的烦恼……！
     «ID MND_YOSIZAWA_COOP_R03_03  对话»
 
@@ -396,34 +396,34 @@
     借给我！拜托了！
     «ID MSG_YOSIZAWA_COOP_R10_01  对话»
 
-〔旁白〕在[var 2]属性的人格面具[var 5]的影响下，
-    似乎可以和[sumi 10 1]度过更亲密的时光……
+〔旁白〕在〔属性〕属性的人格面具〔人格面具名〕的影响下，
+    似乎可以和霞/堇度过更亲密的时光……
     «ID MND_COOP_DOUZOKUSEI  对话»
 
-〔旁白〕在[var 2]属性的人格面具[var 5]的影响下，
-    似乎可以和[sumi 10 1]度过更亲密的时光……
+〔旁白〕在〔属性〕属性的人格面具〔人格面具名〕的影响下，
+    似乎可以和霞/堇度过更亲密的时光……
     «ID MND_COOP_DOUZOKUSEI_SMR  对话»
 
 〔旁白〕这或许是一个和霞加深关系的好机会……
     «ID MND_COOP_RANKUP_OK_FIRST  对话»
 
-〔旁白〕感觉与[sumi 10 1]的关系快要加深了……
+〔旁白〕感觉与霞/堇的关系快要加深了……
     «ID MND_COOP_RANKUP_OK  对话»
 
-〔旁白〕感觉与[sumi 10 1]的关系快要加深了……
+〔旁白〕感觉与霞/堇的关系快要加深了……
     «ID MND_COOP_RANKUP_OK_SMR  对话»
 
-〔旁白〕和[sumi 10 1]的关系似乎还没能加深……
+〔旁白〕和霞/堇的关系似乎还没能加深……
     «ID MND_COOP_RANKUP_NG  对话»
 
-〔旁白〕和[sumi 10 1]的关系似乎还没能加深……
+〔旁白〕和霞/堇的关系似乎还没能加深……
     «ID MND_COOP_RANKUP_NG_SMR  对话»
 
-〔旁白〕与[sumi 10 1]之间已经形成了
+〔旁白〕与霞/堇之间已经形成了
     超越协助关系的特殊羁绊……
     «ID MND_COOP_RANK_MAX_00  对话»
 
-〔旁白〕与[sumi 10 1]之间已经形成了
+〔旁白〕与霞/堇之间已经形成了
     超越协助关系的坚定羁绊……
     «ID MND_COOP_RANK_MAX_01  对话»
 
@@ -446,24 +446,24 @@
 【摩尔加纳】引人注目的确不好，但毕竟对当局来说
     你已经死了，只要谨慎一点应该就没问题了。
     怎么样？
-    你要去陪[sumi 10 1]吗？
+    你要去陪霞/堇吗？
     «ID MSG_COOP_CHECK_SHIDOU  对话»
 
 【选项】SEL_COOP_CHECK
     ▸ 陪她度过
-    ▸ 和[sumi 10 1]的关系是……
+    ▸ 和霞/堇的关系是……
     ▸ 还是算了
     «ID SEL_COOP_CHECK  选项»
 
 【选项】SEL_COOP_CHECK_SMR
     ▸ 陪她度过
-    ▸ 和[sumi 10 1]的关系是……
+    ▸ 和霞/堇的关系是……
     ▸ 还是算了
     «ID SEL_COOP_CHECK_SMR  选项»
 
 【选项】SEL_COOP_CHECK_SMR2
     ▸ 陪她度过
-    ▸ 和[sumi 10 1]的关系是……
+    ▸ 和霞/堇的关系是……
     «ID SEL_COOP_CHECK_SMR2  选项»
 
 【芳泽　霞】既然决定了，那就事不宜迟了！

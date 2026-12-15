@@ -92,17 +92,17 @@
     ▸ 还是算了
     «ID SEL_SHORTCUT_BIG  选项»
 
-〔旁白〕路线[var 0]
-    车站[var 1]
+〔旁白〕路线〔路线〕
+    车站〔车站〕
     «ID MSG_SHORTCUT_TEST2  对话»
 
-〔旁白〕选项[var 0]
+〔旁白〕选项〔选项编号〕
     «ID MSG_SHORTCUT_TEST3  对话»
 
 【摩尔加纳】都市晚上的街道很危险哦！？
     需要一颗任何事都不会动摇的心。
     如果想在晚上外出的话，
-    必须拥有稳如泰山的[stIcon 3][stLabel 3]。
+    必须拥有稳如泰山的勇气。
     «ID MSG_NG_ROJIURA_OUT  对话»
 
 【摩尔加纳】今天太累了，

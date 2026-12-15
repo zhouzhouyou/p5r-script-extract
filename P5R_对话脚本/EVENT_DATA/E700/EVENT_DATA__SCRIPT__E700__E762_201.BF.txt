@@ -36,31 +36,31 @@
     也需要不少度量……
     «ID MSG_FAILED_FIRST  对话»
 
-〔旁白〕凭现在的[stIcon 3][stLabel 3]、[stIcon 0][stLabel 0]和[stIcon 2][stLabel 2]，
+〔旁白〕凭现在的勇气、知识和灵巧，
     还不足以吃完整个汉堡……
     «ID MIND_FAILED_NEED_ALL  对话»
 
-〔旁白〕凭现在的[stIcon 3][stLabel 3]和[stIcon 0][stLabel 0]，
+〔旁白〕凭现在的勇气和知识，
     还不足以吃完整个汉堡……
     «ID MIND_FAILED_NEED_GUT_INT  对话»
 
-〔旁白〕凭现在的[stIcon 3][stLabel 3]和[stIcon 2][stLabel 2]，
+〔旁白〕凭现在的勇气和灵巧，
     还不足以吃完整个汉堡……
     «ID MIND_FAILED_NEED_GUT_DEX  对话»
 
-〔旁白〕凭现在的[stIcon 0][stLabel 0]和[stIcon 2][stLabel 2]，
+〔旁白〕凭现在的知识和灵巧，
     还不足以吃完整个汉堡……
     «ID MIND_FAILED_NEED_INT_DEX  对话»
 
-〔旁白〕凭现在的[stIcon 3][stLabel 3]，
+〔旁白〕凭现在的勇气，
     还不足以吃完整个汉堡……
     «ID MIND_FAILED_NEED_GUT  对话»
 
-〔旁白〕凭现在的[stIcon 0][stLabel 0]，
+〔旁白〕凭现在的知识，
     还不足以吃完整个汉堡……
     «ID MIND_FAILED_NEED_INT  对话»
 
-〔旁白〕凭现在的[stIcon 2][stLabel 2]，
+〔旁白〕凭现在的灵巧，
     还不足以吃完整个汉堡……
     «ID MIND_FAILED_NEED_DEX  对话»
 
@@ -191,17 +191,17 @@
     ▸ 舰长
     «ID SEL_DEBUG  选项»
 
-〔旁白〕感觉[stIcon 0][stLabel 0]快要增加了……
+〔旁白〕感觉知识快要增加了……
     «ID MND_PRM_UP_INT  对话»
 
-〔旁白〕感觉[stIcon 1][stLabel 1]快要增加了……
+〔旁白〕感觉魅力快要增加了……
     «ID MND_PRM_UP_CHA  对话»
 
-〔旁白〕感觉[stIcon 2][stLabel 2]快要增加了……
+〔旁白〕感觉灵巧快要增加了……
     «ID MND_PRM_UP_DEX  对话»
 
-〔旁白〕感觉[stIcon 3][stLabel 3]快要增加了……
+〔旁白〕感觉勇气快要增加了……
     «ID MND_PRM_UP_GUT  对话»
 
-〔旁白〕感觉[stIcon 4][stLabel 4]快要增加了……
+〔旁白〕感觉体贴快要增加了……
     «ID MND_PRM_UP_GRA  对话»

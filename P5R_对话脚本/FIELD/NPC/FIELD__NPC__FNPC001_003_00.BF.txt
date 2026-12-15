@@ -4896,11 +4896,11 @@
 【可疑的男子】来得正好……我的艺术品正在等你哦……
     «ID MSG_ACCESSORY_START  对话»
 
-【可疑的男子】嗯……照你现在的[stIcon 1][stLabel 1]来看的话，
+【可疑的男子】嗯……照你现在的魅力来看的话，
     能卖给你的是……
     «ID MSG_ACCESSORY_IrokeRank1  对话»
 
-【可疑的男子】照你的[stIcon 1][stLabel 1]来看的话，
+【可疑的男子】照你的魅力来看的话，
     什么都能卖给你哦……
     «ID MSG_ACCESSORY_IrokeRankM  对话»
 

@@ -4,7 +4,7 @@
 Build a per-scene "timeline" from the decompiled flow scripts, so the reader can
 show which dialogue follows which choice.
 
-Verified fact (see _tools/check_msgid_mapping.py, whole corpus): a flow call
+Verified fact (whole-corpus check; the helper script is not shipped): a flow call
 argument IS the message index in the matching .msg.h --
     MSG(3, 0) -> message 3      SEL(2) -> selection 2
 The one known exception is EVENT_DATA\\SCRIPT\\E700\\E700_300.BF, whose

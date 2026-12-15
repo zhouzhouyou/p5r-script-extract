@@ -30,10 +30,10 @@
     «ID SAFE_ROOM_Item_TITLE  对话»
 
 【选项】SAFE_ROOM_Item_SEL
-    ▸ （[var 11]个）
-    ▸ （[var 13]个）
-    ▸ （[var 15]个）
-    ▸ （[var 17]个）
+    ▸ （〔数量〕个）
+    ▸ （〔数量〕个）
+    ▸ （〔数量〕个）
+    ▸ （〔数量〕个）
     ▸ 放弃
     «ID SAFE_ROOM_Item_SEL  选项»
 
@@ -94,8 +94,8 @@
     «ID DUNGEON_BREIFING_USE_ITE_2  对话»
 
 【选项】DUNGEON_BREIFING_USE_ITE_3
-    ▸ 用[bitflag 0 0 106 1]
-    ▸ 不用[bitflag 0 0 106 1]
+    ▸ 用
+    ▸ 不用
     «ID DUNGEON_BREIFING_USE_ITE_3  选项»
 
 【摩尔加纳】ＪＯＫＥＲ，准备得真好，

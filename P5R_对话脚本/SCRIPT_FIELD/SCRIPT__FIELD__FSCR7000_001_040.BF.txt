@@ -48,7 +48,7 @@
     «ID MSG_BAITO_MAGAZINE_Error_4  对话»
 
 【摩尔加纳】在花店打工啊……
-    被花朵包围，或许能培养[stIcon 4][stLabel 4]。
+    被花朵包围，或许能培养体贴。
     感觉有点难，
     你真的没问题吗？
     «ID MSG_Arbeit_Flower_Start  对话»
@@ -77,11 +77,11 @@
     «ID MSG_Arbeit_Flower_NG  对话»
 
 〔旁白〕要在花店的打工，
-    需要将[stIcon 1][stLabel 1]提升至[stLvLabel 1 2]。
+    需要将魅力提升至等级2。
     «ID MSG_Arbeit_Flower_NG_par  对话»
 
 【摩尔加纳】在便利店打工啊……感觉是学生最基本的打工。
-    充满[stIcon 1][stLabel 1]的待客之道……
+    充满魅力的待客之道……
     学起来准没错。
     喂，你要不要试着应聘？
     «ID MSG_Arbeit_Convini_Start  对话»
@@ -106,7 +106,7 @@
     «ID MSG_Arbeit_Convini_Tell__2  对话»
 
 【摩尔加纳】哦，是牛丼店的打工吗？
-    虽然应该很辛苦，但说不定能培养[stIcon 2][stLabel 2]。
+    虽然应该很辛苦，但说不定能培养灵巧。
     怎么样？要应聘吗？
     «ID MSG_Arbeit_BeefDon_Start  对话»
 

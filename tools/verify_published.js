@@ -38,7 +38,8 @@ function grab(name){
 const sandbox = { el:mkEl, renderText(c,t){c.textContent=t;}, toast(){}, navigator:{}, console };
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-vm.runInContext(['sameItem','commonSuffixLen','dlgNode','optionsOf','joinNote',
+vm.runInContext(['sameItem','commonSuffixLen','dlgNode','optionsOf','plainOf','joinNote',
+                 'condToggle','buildDynBox','timelineHasContent','appendTimelineItem',
                  'timelineNode','countRefs','mustShow','countItemRefs',
                  'timelineAligned','renderTimeline'].map(grab).join('\n\n'), sandbox);
 

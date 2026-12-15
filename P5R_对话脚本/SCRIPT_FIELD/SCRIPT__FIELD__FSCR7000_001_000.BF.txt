@@ -71,23 +71,23 @@
     太过健康反而会很危险哦？
     «ID MSG_Aojiru_Today_Drink  对话»
 
-【摩尔加纳】今天的青汁……好像能增加[stIcon 0][stLabel 0]呢。
+【摩尔加纳】今天的青汁……好像能增加知识呢。
     ……不过对现在的你而言，是派不上用场的吧。
     «ID MND_Aojiru_ParamEndInfo_  对话»
 
-【摩尔加纳】今天的青汁……好像能增加[stIcon 1][stLabel 1]呢。
+【摩尔加纳】今天的青汁……好像能增加魅力呢。
     ……不过对现在的你而言，是派不上用场的吧。
     «ID MND_Aojiru_ParamEndInfo__2  对话»
 
-【摩尔加纳】今天的青汁……好像能增加[stIcon 2][stLabel 2]呢。
+【摩尔加纳】今天的青汁……好像能增加灵巧呢。
     ……不过对现在的你而言，是派不上用场的吧。
     «ID MND_Aojiru_ParamEndInfo__3  对话»
 
-【摩尔加纳】今天的青汁……好像能增加[stIcon 3][stLabel 3]呢。
+【摩尔加纳】今天的青汁……好像能增加勇气呢。
     ……不过对现在的你而言，是派不上用场的吧。
     «ID MND_Aojiru_ParamEndInfo__4  对话»
 
-【摩尔加纳】今天的青汁……好像能增加[stIcon 4][stLabel 4]呢。
+【摩尔加纳】今天的青汁……好像能增加体贴呢。
     ……不过对现在的你而言，是派不上用场的吧。
     «ID MND_Aojiru_ParamEndInfo__5  对话»
 

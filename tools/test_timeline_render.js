@@ -1,5 +1,5 @@
 // Verify the reader's timeline renderer against a minimal DOM stub.
-// Run: node _tools/test_timeline_render.js
+// Run: node tools/test_timeline_render.js
 'use strict';
 
 const fs = require('fs');
@@ -16,8 +16,10 @@ function grab(name){
   return m[0];
 }
 
-const SRC = ['sameItem', 'commonSuffixLen', 'dlgNode', 'optionsOf', 'joinNote',
-             'timelineNode', 'countRefs', 'mustShow', 'countItemRefs', 'timelineAligned', 'renderTimeline'].map(grab).join('\n\n');
+const SRC = ['sameItem', 'commonSuffixLen', 'dlgNode', 'optionsOf', 'plainOf', 'joinNote',
+             'condToggle', 'buildDynBox', 'timelineHasContent', 'appendTimelineItem',
+             'timelineNode', 'countRefs', 'mustShow',
+             'countItemRefs', 'timelineAligned', 'renderTimeline'].map(grab).join('\n\n');
 
 // ---------------------------------------------------------------- DOM stub
 function mkEl(tag, cls, text){
@@ -36,6 +38,7 @@ function mkEl(tag, cls, text){
       contains(c){ return e.className.split(/\s+/).includes(c); },
     },
     appendChild(c){ e.children.push(c); return c; },
+    insertBefore(c, ref){ const i = ref ? e.children.indexOf(ref) : -1; if(i >= 0) e.children.splice(i, 0, c); else e.children.push(c); return c; },
     get innerHTML(){ return ''; },
     set innerHTML(v){ e._html = v; },
     addEventListener(){},
@@ -81,6 +84,9 @@ function findAll(node, cls, out){
   if (node.className && node.className.split(/\s+/).includes(cls)) out.push(node);
   (node.children || []).forEach(c => findAll(c, cls, out));
   return out;
+}
+function click(node){
+  if(node && node.onclick) node.onclick({ stopPropagation(){} });
 }
 
 const { timelineNode, commonSuffixLen } = sandbox;
@@ -159,9 +165,37 @@ console.log('8) dynamic (unresolved) chain still renders its branches');
 const b5 = timelineNode({cond:'BIT_CHK(5) == 1',var:null,values:[1],varMsg:null,
                          branches:[[0]]}, scene, null, 'X.msg');
 check('renders a node', !!(b5 && typeof b5 === 'object'), true);
-check('label falls back to the condition',
-      findAll(b5,'tlBranchLabel').map(n=>n.textContent), ['满足 BIT_CHK(5) == 1']);
+check('state label is neutral, not the raw condition',
+      findAll(b5,'tlBranchLabel').map(n=>n.textContent), ['条件成立时']);
+check('header title is neutral',
+      findAll(b5,'tlBranchTitle').map(n=>n.textContent), ['⎇ 条件分支']);
+check('no raw condition in the default DOM',
+      JSON.stringify(b5).includes('BIT_CHK'), false);
+check('one condition toggle button', findAll(b5,'tlCondToggle').length, 1);
+const condBtn = findAll(b5,'tlCondToggle')[0];
+click(condBtn);
+check('clicking reveals the raw condition',
+      findAll(b5,'tlCondList').length === 1 &&
+      findAll(b5,'tlCondLine').map(n=>n.textContent), ['⎇ BIT_CHK(5) == 1']);
+check('toggle label flips to 收起条件', condBtn.textContent, '收起条件');
+click(condBtn);
+check('clicking again hides it', findAll(b5,'tlCondList')[0].style.display, 'none');
 check('text kept', texts(b5, []), ['都是因为你们这帮偷懒的家伙。']);
+
+console.log('8b) pure-routing state branches add no reading content and are skipped');
+check('solo empty branch is skipped',
+      timelineNode({cond:'BIT_CHK(1) == 1',var:null,values:[1],varMsg:null,
+                    branches:[[]]}, scene, null, 'X.msg'), null);
+check('nested empty branches are skipped',
+      timelineNode({cond:'BIT_CHK(1) == 1',var:null,values:[1],varMsg:null,
+                    branches:[[{cond:'BIT_CHK(2) == 0',var:null,values:[0],varMsg:null,
+                                branches:[[]]}]]}, scene, null, 'X.msg'), null);
+check('state branch leading to dialogue is kept',
+      !!(timelineNode({cond:'BIT_CHK(1) == 1',var:null,values:[1],varMsg:null,
+                       branches:[[3]]}, scene, null, 'X.msg') || {}).children, true);
+check('state branch leading to a choice is kept',
+      !!(timelineNode({cond:'BIT_CHK(1) == 1',var:null,values:[1],varMsg:null,
+                       branches:[[{sel:2}]]}, scene, null, 'X.msg') || {}).children, true);
 
 console.log('9) plain dialog index');
 const d0 = timelineNode(0, scene, null, 'X.msg');
@@ -199,6 +233,12 @@ check('single-option branch is inlined, no branch box',
       timelineNode({cond:'var0 == 0', var:'var0', values:[0], varMsg:1,
                     branches:[[2]]}, oneOptScene, null, 'X.msg').__inline,
       [2]);
+const nestedInlineHost = mkEl('div');
+sandbox.renderTimeline([{cond:'BIT_CHK(1) == 1',var:null,values:[1],varMsg:null,
+  branches:[[{cond:'var0 == 0',var:'var0',values:[0],varMsg:1,branches:[[2]]}]]}],
+  nestedInlineHost, oneOptScene, null, 'X.msg');
+check('a 1-option branch nested in a state branch is inlined, not dropped',
+      texts(nestedInlineHost, []), ['不，我是说……']);
 const host = mkEl('div');
 sandbox.renderTimeline([{sel:1}, {cond:'var0 == 0', var:null, values:[0], varMsg:1, branches:[[2]]}],
                        host, oneOptScene, null, 'X.msg');
@@ -259,6 +299,10 @@ const stateChain = {cond:'BIT_CHK(5) == 1 / BIT_CHK(6) == 1', var:null, values:[
                     varMsg:null, branches:[[0,1],[2,3]]};
 const sNode = timelineNode(stateChain, plainScene, null, 'X.msg');
 const sBodies = findAll(sNode,'tlBranchBody');
+check('state rows are labelled neutrally',
+      findAll(sNode,'tlBranchLabel').map(n=>n.textContent), ['条件 1','条件 2']);
+check('no raw condition text in the default DOM',
+      JSON.stringify(sNode).includes('BIT_CHK'), false);
 check('both state bodies collapsed',
       sBodies.map(b=>b.style.display), ['none','none']);
 check('each row offers an expand affordance',
@@ -292,6 +336,10 @@ const bNode2 = timelineNode(bigChain, scene, null, 'X.msg');
 check('a 4-row state chain gets a fold toggle',
       findAll(bNode2,'tlFoldToggle').map(n=>n.textContent),
       ['▸ 游戏状态分支 4 条（点此展开）']);
+check('four-row state chain still hides raw conditions',
+      JSON.stringify(bNode2).includes('c1'), false);
+check('four-row chain exposes a condition toggle',
+      findAll(bNode2,'tlCondToggle').length, 1);
 
 // choice-driven rows must stay expanded -- that is the content the user wants
 const cNode = timelineNode({cond:'var3 == 0 / else', var:'var3', values:[0,null],
@@ -327,6 +375,39 @@ check('sel nested in branches is checked too',
 check('a correctly nested sel passes',
       timelineAligned([0, {cond:'c',var:'v',varMsg:2,values:[0],
                            branches:[[{sel:2}]]}], alScene), true);
+
+console.log('18) unresolved game-state conditions (dyn box) are collapsed');
+const dynBox = sandbox.buildDynBox(['BIT_CHK(1) == 1', 'sVar0 == 5'], null);
+check('summary shows a count',
+      findAll(dynBox,'tlDynToggle').map(n=>n.textContent),
+      ['▸ 游戏状态条件 2 条（点此查看）']);
+check('default DOM has no raw condition expressions',
+      JSON.stringify(dynBox).includes('BIT_CHK'), false);
+const dynHead = findAll(dynBox,'tlDynToggle')[0];
+click(dynHead);
+check('clicking expands all conditions',
+      findAll(dynBox,'tlDynCond').map(n=>n.textContent),
+      ['⎇ BIT_CHK(1) == 1', '⎇ sVar0 == 5']);
+check('expanded list is visible', findAll(dynBox,'tlDynList')[0].style.display, '');
+check('summary text flips', dynHead.textContent, '▾ 游戏状态条件 2 条（点此收起）');
+click(dynHead);
+check('clicking again hides it', findAll(dynBox,'tlDynList')[0].style.display, 'none');
+const dynNoteBox = sandbox.buildDynBox(['x == 1'], '流程与文本对不上，已退回原序。');
+check('fallback note stays visible',
+      findAll(dynNoteBox,'tlDynNote').map(n=>n.textContent), ['流程与文本对不上，已退回原序。']);
+check('fallback note does not leak the condition',
+      JSON.stringify(dynNoteBox).includes('x == 1'), false);
+
+console.log('19) dialogs with cleaned c text use it; raw stays in t');
+const cleanScene = { dlg: [
+  { s:'摩尔加纳', t:'是第[var 1]战了！', c:'是第⟦场次|var 1⟧战了！', k:'msg', i:'M0' },
+  { s:'选项', t:'拿[var 0]元\n不给', c:'拿⟦金额|var 0⟧元\n不给', k:'sel', i:'S0' },
+] };
+const dClean = timelineNode(0, cleanScene, null, 'X.msg');
+check('clean text is rendered through plainOf/renderText', texts(dClean, []), ['是第⟦场次|var 1⟧战了！']);
+const optSel = timelineNode({sel:1}, cleanScene, null, 'X.msg');
+check('option text is plain readable, no markers',
+      findAll(optSel,'tlOptText').map(n=>n.textContent), ['拿〔金额〕元','不给']);
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

@@ -7,5 +7,5 @@
     «ID HELP_YOSHIDA_RANK_UP_2  对话»
 
 〔旁白〕学到了基本的交涉术，
-    [stIcon 1][stLabel 1]好像得到了磨练……
+    魅力好像得到了磨练……
     «ID PARAM_UP1  对话»

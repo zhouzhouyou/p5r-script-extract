@@ -79,15 +79,15 @@
     换了吗？
     «ID MSG_MMTSHOP_BACK_ITEM_01  对话»
 
-〔旁白〕是[var 0]个对吧。
+〔旁白〕是〔数量〕个对吧。
     要换吗？
     «ID MSG_MMTSHOP_ITEM_CONF_00  对话»
 
-〔旁白〕[var 0]个
+〔旁白〕〔数量〕个
     就好了吗？
     «ID MSG_MMTSHOP_ITEM_CONF_01  对话»
 
-〔旁白〕换[var 0]个啊！
+〔旁白〕换〔数量〕个啊！
     太好了呢。
     «ID MSG_MMTSHOP_ITEM_CONF_02  对话»
 
@@ -95,12 +95,12 @@
     这么多吗？
     «ID MSG_MMTSHOP_ITEM_CONF_03  对话»
 
-〔旁白〕换[var 0]个啊！
+〔旁白〕换〔数量〕个啊！
     要这么多？
     «ID MSG_MMTSHOP_ITEM_CONF_04  对话»
 
 〔旁白〕咦？
-    只要[var 0]个？
+    只要〔数量〕个？
     «ID MSG_MMTSHOP_ITEM_CONF_05  对话»
 
 〔旁白〕你需要
@@ -143,11 +143,11 @@
     我一点～
     «ID MSG_MMTSHOP_ITEM_OK_04  对话»
 
-〔旁白〕多送[var 0]个
+〔旁白〕多送〔数量〕个
     给你咯！
     «ID MSG_MMTSHOP_ITEM_BONUS_0  对话»
 
-〔旁白〕送[var 0]个
+〔旁白〕送〔数量〕个
     给你咯！
     «ID MSG_MMTSHOP_ITEM_BONUS_0_2  对话»
 

@@ -129,13 +129,13 @@
     现在的自己能帮上他的忙吗……
     «ID MND_MARUKI_COOP_R05_01  对话»
 
-〔旁白〕不过，现在的[stIcon 0][stLabel 0]
+〔旁白〕不过，现在的知识
     似乎无法理解丸喜的烦恼……
-    如果有[stLvLabel 0 4]程度的[stIcon 0][stLabel 0]，
+    如果有等级4程度的知识，
     应该就能倾听他的烦恼……
     «ID MND_MARUKI_COOP_R05_02  对话»
 
-〔旁白〕凭借着无比的[stIcon 0][stLabel 0]，
+〔旁白〕凭借着无比的知识，
     应该能倾听丸喜的烦恼了……！
     «ID MND_MARUKI_COOP_R05_03  对话»
 
@@ -197,7 +197,7 @@
 【丸喜　拓人】咦，怎么了？
     «ID MSG_C23_BEGIN_SECOND_00  对话»
 
-〔旁白〕在[var 2]属性的人格面具[var 5]的影响下，
+〔旁白〕在〔属性〕属性的人格面具〔人格面具名〕的影响下，
     似乎可以和丸喜度过更亲密的时光……
     «ID MND_COOP_DOUZOKUSEI  对话»
 

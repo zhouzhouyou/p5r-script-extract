@@ -23,12 +23,12 @@
     «ID SEL_TABLE_USE  选项»
 
 【摩尔加纳】啊，餐桌席好像能用呢。
-    要来学习学习，磨练一下[stIcon 0][stLabel 0]吗？
+    要来学习学习，磨练一下知识吗？
     «ID MSG_Sentou_ParamInfo  对话»
 
 〔旁白〕在这里学习的话，
-    好像可以提升[stIcon 0][stLabel 0]……
+    好像可以提升知识……
     «ID MND_Sentou_ParamInfo  对话»
 
-〔旁白〕感觉[stIcon 0][stLabel 0]已经足够了……
+〔旁白〕感觉知识已经足够了……
     «ID MND_Sentou_ParamEndInfo  对话»

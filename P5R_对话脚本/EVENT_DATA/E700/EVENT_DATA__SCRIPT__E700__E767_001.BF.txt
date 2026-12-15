@@ -9,7 +9,7 @@
 
 【选项】SEL_NextPlayOrder_Ans
     ▸ 上吧
-    ▸ 目前[var 0]的状态是……
+    ▸ 目前〔计数〕的状态是……
     ▸ 该回家了
     «ID SEL_NextPlayOrder_Ans  选项»
 
@@ -43,7 +43,7 @@
     «ID MSG_GameEnd_ChallengeBon_2  对话»
 
 〔旁白〕拿到Ｈａｔ　Ｔｒｉｃｋ或是Ｈｉｇｈ　Ｔｏｎ等好成绩的话，
-    在飞镖游戏结束时，会使[stIcon 2][stLabel 2]上升。
+    在飞镖游戏结束时，会使灵巧上升。
     «ID SYS_AwardInfo  对话»
 
 【摩尔加纳】这个机台好像有很多奖项呢。
@@ -83,7 +83,7 @@
     «ID MSG_CourseFree_ryuji  对话»
 
 【坂本　龙司】ＯＫ！
-    那就来玩『[var 0]』吧。
+    那就来玩『〔规则名〕』吧。
     «ID MSG_CourseFree_Fix_ryuji  对话»
 
 【坂本　龙司】好，上吧！
@@ -146,11 +146,11 @@
     我们是最强的组合吧！？
     «ID MSG_BatonTouchGet_Good_r  对话»
 
-【坂本　龙司】剩下[var 0]分啊。
+【坂本　龙司】剩下〔得分〕分啊。
     可恶，差一点点就能拿０分了……
     «ID MSG_BatonTouchGet_Bad_ry  对话»
 
-【坂本　龙司】剩下[var 0]分……
+【坂本　龙司】剩下〔得分〕分……
     真可惜啊。
     «ID MSG_BatonTouchGet_BigBad  对话»
 
@@ -192,7 +192,7 @@
     «ID MSG_CourseFree_moru  对话»
 
 【摩尔加纳】好吧！
-    那就来玩『[var 0]』吧。
+    那就来玩『〔规则名〕』吧。
     «ID MSG_CourseFree_Fix_moru  对话»
 
 【摩尔加纳】准备好了吗？
@@ -255,10 +255,10 @@
     结合吾辈等人的力量，你就所向无敌！
     «ID MSG_BatonTouchGet_Good_m  对话»
 
-【摩尔加纳】剩下[var 0]分啊……真可惜……
+【摩尔加纳】剩下〔得分〕分啊……真可惜……
     «ID MSG_BatonTouchGet_Bad_mo  对话»
 
-【摩尔加纳】剩下[var 0]分……不怎么样呢。
+【摩尔加纳】剩下〔得分〕分……不怎么样呢。
     抱歉，要是吾辈的状态更好一点的话……
     «ID MSG_BatonTouchGet_BigBad_2  对话»
 
@@ -295,7 +295,7 @@
     «ID MSG_CourseFree_anne  对话»
 
 【高卷　杏】我知道了！
-    那就玩『[var 0]』吧！
+    那就玩『〔规则名〕』吧！
     «ID MSG_CourseFree_Fix_anne  对话»
 
 【高卷　杏】加油！
@@ -358,11 +358,11 @@
     我们是最佳拍档吧？
     «ID MSG_BatonTouchGet_Good_a  对话»
 
-【高卷　杏】剩下[var 0]分……真是可惜。
+【高卷　杏】剩下〔得分〕分……真是可惜。
     呜──就差那么一点而已！
     «ID MSG_BatonTouchGet_Bad_an  对话»
 
-【高卷　杏】剩下[var 0]分……哈哈，不怎么样呢。
+【高卷　杏】剩下〔得分〕分……哈哈，不怎么样呢。
     抱歉，这好难哦……
     «ID MSG_BatonTouchGet_BigBad_3  对话»
 
@@ -403,7 +403,7 @@
     «ID MSG_CourseFree_yusuke  对话»
 
 【喜多川　佑介】了解，
-    那我们来挑战『[var 0]』吧。
+    那我们来挑战『〔规则名〕』吧。
     «ID MSG_CourseFree_Fix_yusuk  对话»
 
 【喜多川　佑介】比赛开始了……！
@@ -466,11 +466,11 @@
     胜利女神对我们展露了微笑！
     «ID MSG_BatonTouchGet_Good_y  对话»
 
-【喜多川　佑介】剩下[var 0]分……唔，真是可惜。
+【喜多川　佑介】剩下〔得分〕分……唔，真是可惜。
     要是能再多用心一点的话……！
     «ID MSG_BatonTouchGet_Bad_yu  对话»
 
-【喜多川　佑介】剩下[var 0]分……竟然是这种结果。
+【喜多川　佑介】剩下〔得分〕分……竟然是这种结果。
     看来是我太小看投飞镖了……
     «ID MSG_BatonTouchGet_BigBad_4  对话»
 
@@ -511,7 +511,7 @@
     «ID MSG_CourseFree_makoto  对话»
 
 【新岛　真】我知道了。
-    那就玩『[var 0]』吧。
+    那就玩『〔规则名〕』吧。
     «ID MSG_CourseFree_Fix_makot  对话»
 
 【新岛　真】加油哦。
@@ -574,11 +574,11 @@
     我们是不是完美的搭档啊？
     «ID MSG_BatonTouchGet_Good_m_2  对话»
 
-【新岛　真】剩下[var 0]分……
+【新岛　真】剩下〔得分〕分……
     感觉真不容易。
     «ID MSG_BatonTouchGet_Bad_ma  对话»
 
-【新岛　真】剩下[var 0]分……不太理想呢。
+【新岛　真】剩下〔得分〕分……不太理想呢。
     抱歉，是我努力不足。
     «ID MSG_BatonTouchGet_BigBad_5  对话»
 
@@ -620,7 +620,7 @@
     «ID MSG_CourseFree_futaba  对话»
 
 【佐仓　双叶】遵命！
-    那就来挑战『[var 0]』吧！
+    那就来挑战『〔规则名〕』吧！
     «ID MSG_CourseFree_Fix_futab  对话»
 
 【佐仓　双叶】没问题的，放手去做就对了！
@@ -681,11 +681,11 @@
     我们……真是所向无敌！
     «ID MSG_BatonTouchGet_Good_f  对话»
 
-【佐仓　双叶】竟然剩下[var 0]分……？
+【佐仓　双叶】竟然剩下〔得分〕分……？
     明明都快结镖了……！
     «ID MSG_BatonTouchGet_Bad_fu  对话»
 
-【佐仓　双叶】剩下[var 0]分……？
+【佐仓　双叶】剩下〔得分〕分……？
     太难过了。
     «ID MSG_BatonTouchGet_BigBad_6  对话»
 
@@ -727,7 +727,7 @@
     «ID MSG_CourseFree_haru  对话»
 
 【奥村　春】我知道了！
-    那我们就来挑战『[var 0]』吧。
+    那我们就来挑战『〔规则名〕』吧。
     «ID MSG_CourseFree_Fix_haru  对话»
 
 【奥村　春】加油哦！
@@ -790,11 +790,11 @@
     哇……好有成就感！
     «ID MSG_BatonTouchGet_Good_h  对话»
 
-【奥村　春】剩下[var 0]分……真是可惜。
+【奥村　春】剩下〔得分〕分……真是可惜。
     到底什么地方做错了呢……
     «ID MSG_BatonTouchGet_Bad_ha  对话»
 
-【奥村　春】剩下[var 0]分……真是可惜。
+【奥村　春】剩下〔得分〕分……真是可惜。
     是因为太紧张所以失误了吗……
     «ID MSG_BatonTouchGet_BigBad_7  对话»
 
@@ -888,11 +888,11 @@
     两个人一起投飞镖也不错呢。
     «ID MSG_BatonTouchGet_Good_a_2  对话»
 
-【明智　吾郎】剩下[var 0]分……真可惜。
+【明智　吾郎】剩下〔得分〕分……真可惜。
     就差那么一点呢。
     «ID MSG_BatonTouchGet_Bad_ak  对话»
 
-【明智　吾郎】剩下[var 0]分……真可惜。
+【明智　吾郎】剩下〔得分〕分……真可惜。
     究竟为什么会失败呢？
     «ID MSG_BatonTouchGet_BigBad_8  对话»
 
@@ -991,10 +991,10 @@
     就结果而言，还不错呢。
     «ID MSG_BatonTouchGet_Good_a_3  对话»
 
-【明智　吾郎】剩下[var 0]分……哼。
+【明智　吾郎】剩下〔得分〕分……哼。
     «ID MSG_BatonTouchGet_Bad_ak_2  对话»
 
-【明智　吾郎】剩下[var 0]分……哼。
+【明智　吾郎】剩下〔得分〕分……哼。
     真是无趣的结果。
     «ID MSG_BatonTouchGet_BigBad_9  对话»
 
@@ -1034,7 +1034,7 @@
     «ID MSG_CourseFree_sumire  对话»
 
 【芳泽　堇】我知道了！
-    那我们就来玩『[var 0]』好了。
+    那我们就来玩『〔规则名〕』好了。
     «ID MSG_CourseFree_Fix_sumir  对话»
 
 【芳泽　堇】我会帮学长打气的！
@@ -1097,11 +1097,11 @@
     这是不是表示我们很合得来啊！？
     «ID MSG_BatonTouchGet_Good_s  对话»
 
-【芳泽　堇】剩下[var 0]分……真是太可惜了。
+【芳泽　堇】剩下〔得分〕分……真是太可惜了。
     就差那么一点点……
     «ID MSG_BatonTouchGet_Bad_su  对话»
 
-【芳泽　堇】剩下[var 0]分……真是太可惜了。
+【芳泽　堇】剩下〔得分〕分……真是太可惜了。
     我会好好反省的……
     «ID MSG_BatonTouchGet_BigBad_10  对话»
 
@@ -1315,5 +1315,5 @@
     «ID SEL_DBG_MsgOpen  选项»
 
 〔旁白〕本次计算出的
-    挑战分数是[var 10]
+    挑战分数是〔得分〕
     «ID MSG_DBG_ChallengeScore  对话»

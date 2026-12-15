@@ -13,13 +13,13 @@
     «ID MSG_START_SeedSelect  对话»
 
 【选项】GSEL_SeedSelect
-    ▸ [var 0]
-    ▸ [var 1]
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔种子名〕
+    ▸ 〔种子名〕
+    ▸ 〔种子名〕
+    ▸ 〔种子名〕
+    ▸ 〔种子名〕
+    ▸ 〔种子名〕
+    ▸ 〔种子名〕
     «ID GSEL_SeedSelect  选项»
 
 【奥村　春】想种的时候就用那里吧。
@@ -51,11 +51,11 @@
     «ID MSG_NowPlant_Pattern04  对话»
 
 【奥村　春】我想想……顺利的话，
-    再过[var 0]天应该就能收获了吧……
+    再过〔天数〕天应该就能收获了吧……
     «ID MSG_EndPlant_DayCount  对话»
 
 【奥村　春】怎么样？　成长得很好吧？
-    再过[var 0]天应该就能收获了吧……
+    再过〔天数〕天应该就能收获了吧……
     «ID MSG_DayCount  对话»
 
 【奥村　春】啊，这孩子已经可以收获了哦。

@@ -12,5 +12,5 @@
     «ID HELP_YOSHIDA_FUNCTION  对话»
 
 〔旁白〕在旁边听吉田的演讲，
-    [stIcon 1][stLabel 1]好像得到了磨练……
+    魅力好像得到了磨练……
     «ID PARAM_UP1  对话»

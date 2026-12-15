@@ -22,6 +22,8 @@ Behaviour per .txt script file:
 import os
 import sys
 
+import build_script
+
 # Paths are derived from this file's location so the tools work from any checkout.
 # Override with the P5R_ROOT environment variable if needed.
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +41,13 @@ STALE_NOTE = '\uff08\u539f\u59cb\u6570\u636e\u4e2d\u8bf4\u8bdd\u4eba\u8bef\u5199
 
 
 NOTE_MARKER = '\u3010\u8bd1\u540d\u4fee\u6b63\u3011'
+
+# Files whose text was corrected in an earlier pass. _staging now already holds
+# the corrected characters, so the correction pass would otherwise drop the
+# per-file audit note when the script is regenerated.
+HISTORICAL_NOTE_FILES = {
+    p.replace('\\', '__') + '.txt' for p in build_script.HISTORICAL_FIXED_FILES
+}
 
 
 def build_note():
@@ -101,7 +110,8 @@ def fix_script_files(verbose=True):
             had_notes = (notes + removed_notes) > 0
 
             # 3) re-add a single, correct file-level note when needed
-            if text_fixes or had_notes:
+            rel = os.path.relpath(path, SCRIPT_DIR)
+            if text_fixes or had_notes or os.path.basename(path) in HISTORICAL_NOTE_FILES:
                 lines = text.split('\n')
                 at = 5 if len(lines) > 5 else len(lines)
                 lines.insert(at, build_note())

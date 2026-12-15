@@ -3,7 +3,7 @@
 对话条目: 154 条
 ================================================================================
 
-【摩尔加纳】跟[var 0]已经搭档合作好几次了呢……
+【摩尔加纳】跟〔协助人〕已经搭档合作好几次了呢……
     «ID MSG_DB_ChkBaton_Common  对话»
 
 【选项】SEL_DB_ChkBaton
@@ -134,111 +134,111 @@
 【芳泽　堇】最后一局要拜托你了！
     «ID MSG_Change_4to5_Sumire  对话»
 
-【坂本　龙司】好！[var 0]分！
+【坂本　龙司】好！〔得分〕分！
     还挺不错的嘛？
     «ID MSG_Chara_GetScore_nice_  对话»
 
-【摩尔加纳】好！[var 0]分！
+【摩尔加纳】好！〔得分〕分！
     真不愧是吾辈！
     «ID MSG_Chara_GetScore_nice__2  对话»
 
-【高卷　杏】太好了！[var 0]分！
+【高卷　杏】太好了！〔得分〕分！
     很厉害吧！？
     «ID MSG_Chara_GetScore_nice__3  对话»
 
-【喜多川　佑介】来咯！[var 0]分……！
+【喜多川　佑介】来咯！〔得分〕分……！
     我能看见轨迹……！
     «ID MSG_Chara_GetScore_nice__4  对话»
 
-【新岛　真】嗯！[var 0]分！
+【新岛　真】嗯！〔得分〕分！
     我好像抓到诀窍了！
     «ID MSG_Chara_GetScore_nice__5  对话»
 
-【佐仓　双叶】扣了[var 0]分吗……！
+【佐仓　双叶】扣了〔得分〕分吗……！
     嗯，轻松得胜呢！
     «ID MSG_Chara_GetScore_nice__6  对话»
 
-【奥村　春】哇……[var 0]分！
+【奥村　春】哇……〔得分〕分！
     越来越好玩了！
     «ID MSG_Chara_GetScore_nice__7  对话»
 
-【明智　吾郎】好……[var 0]分啊。
+【明智　吾郎】好……〔得分〕分啊。
     大概就是这样吧。
     «ID MSG_Chara_GetScore_nice__8  对话»
 
-【芳泽　堇】扣了[var 0]分哦！
+【芳泽　堇】扣了〔得分〕分哦！
     平衡似乎很重要！！
     «ID MSG_Chara_GetScore_nice__9  对话»
 
-【坂本　龙司】哎呀……[var 0]分啊。
+【坂本　龙司】哎呀……〔得分〕分啊。
     糟糕，就差一点点。
     «ID MSG_Chara_GetScore_bad_r  对话»
 
-【摩尔加纳】嗯……[var 0]分啊。
+【摩尔加纳】嗯……〔得分〕分啊。
     抱歉，射得不太准。
     «ID MSG_Chara_GetScore_bad_m  对话»
 
-【高卷　杏】唔哇……[var 0]分……
+【高卷　杏】唔哇……〔得分〕分……
     对不起，分数很微妙。
     «ID MSG_Chara_GetScore_bad_a  对话»
 
-【喜多川　佑介】嗯……竟然是[var 0]分……？
+【喜多川　佑介】嗯……竟然是〔得分〕分……？
     抱歉，给你添麻烦了。
     «ID MSG_Chara_GetScore_bad_y  对话»
 
-【新岛　真】竟然是[var 0]分……
+【新岛　真】竟然是〔得分〕分……
     我得再加把劲了……
     «ID MSG_Chara_GetScore_bad_m_2  对话»
 
-【佐仓　双叶】什么──！[var 0]分！？
+【佐仓　双叶】什么──！〔得分〕分！？
     抱歉……
     «ID MSG_Chara_GetScore_bad_f  对话»
 
-【奥村　春】[var 0]分吗……
+【奥村　春】〔得分〕分吗……
     我是不是扯了后腿……
     «ID MSG_Chara_GetScore_bad_h  对话»
 
-【明智　吾郎】[var 0]分吗……嗯。
+【明智　吾郎】〔得分〕分吗……嗯。
     果然双人组合就……不……
     «ID MSG_Chara_GetScore_bad_a_2  对话»
 
-【芳泽　堇】是[var 0]分吗……
+【芳泽　堇】是〔得分〕分吗……
     我得更集中精神才行……！
     «ID MSG_Chara_GetScore_bad_s  对话»
 
-【坂本　龙司】还剩[var 1]分！
+【坂本　龙司】还剩〔得分〕分！
     这样就能结镖了吧？
     «ID MSG_Chara_GetScore_finis  对话»
 
-【摩尔加纳】还剩[var 1]分！
+【摩尔加纳】还剩〔得分〕分！
     快要结镖了哦！
     «ID MSG_Chara_GetScore_finis_2  对话»
 
-【高卷　杏】还剩[var 1]分！
+【高卷　杏】还剩〔得分〕分！
     离结镖还差一点点！
     «ID MSG_Chara_GetScore_finis_3  对话»
 
-【喜多川　佑介】还剩[var 1]分……！
+【喜多川　佑介】还剩〔得分〕分……！
     拜托你划下句点！
     «ID MSG_Chara_GetScore_finis_4  对话»
 
-【新岛　真】还剩[var 1]分吗……！
+【新岛　真】还剩〔得分〕分吗……！
     之后就拜托你咯！
     «ID MSG_Chara_GetScore_finis_5  对话»
 
-【佐仓　双叶】还剩[var 1]分！
+【佐仓　双叶】还剩〔得分〕分！
     相信自己结镖获胜吧！
     «ID MSG_Chara_GetScore_finis_6  对话»
 
-【奥村　春】哇，还剩[var 1]分！
+【奥村　春】哇，还剩〔得分〕分！
     很快就能结镖了哦！
     «ID MSG_Chara_GetScore_finis_7  对话»
 
-【明智　吾郎】还剩[var 1]分啊。
+【明智　吾郎】还剩〔得分〕分啊。
     似乎能结镖了。
     «ID MSG_Chara_GetScore_finis_8  对话»
 
-【芳泽　堇】还剩[var 1]分哦！
+【芳泽　堇】还剩〔得分〕分哦！
     已经看到胜利的曙光了！
     «ID MSG_Chara_GetScore_finis_9  对话»
 
@@ -252,11 +252,11 @@
     我们是最强的组合啦！
     «ID MSG_BatonTouchGet_Good_R  对话»
 
-【坂本　龙司】还剩[var 0]分啊。
+【坂本　龙司】还剩〔得分〕分啊。
     可恶，还差一点就能０分了……
     «ID MSG_BatonTouchGet_Bad_Ry  对话»
 
-【坂本　龙司】剩下[var 0]分……
+【坂本　龙司】剩下〔得分〕分……
     结果真让人难过。
     «ID MSG_BatonTouchGet_BigBad  对话»
 
@@ -269,10 +269,10 @@
     只要和吾辈等人齐心协力，你就所向无敌！
     «ID MSG_BatonTouchGet_Good_M  对话»
 
-【摩尔加纳】剩下[var 0]分啊……真可惜……
+【摩尔加纳】剩下〔得分〕分啊……真可惜……
     «ID MSG_BatonTouchGet_Bad_Mo  对话»
 
-【摩尔加纳】剩下[var 0]分……不怎么样呢。
+【摩尔加纳】剩下〔得分〕分……不怎么样呢。
     抱歉，要是吾辈的状态更好一点的话……
     «ID MSG_BatonTouchGet_BigBad_2  对话»
 
@@ -286,10 +286,10 @@
     我们会不会是最棒的组合？
     «ID MSG_BatonTouchGet_Good_A  对话»
 
-【高卷　杏】还剩[var 0]分啊……好可惜哦。
+【高卷　杏】还剩〔得分〕分啊……好可惜哦。
     «ID MSG_BatonTouchGet_Bad_An  对话»
 
-【高卷　杏】剩下[var 0]分……哈哈，不怎么样呢。
+【高卷　杏】剩下〔得分〕分……哈哈，不怎么样呢。
     抱歉，这好难哦……
     «ID MSG_BatonTouchGet_BigBad_3  对话»
 
@@ -303,10 +303,10 @@
     看来我们的组合非常有默契。
     «ID MSG_BatonTouchGet_Good_Y  对话»
 
-【喜多川　佑介】还剩[var 0]分吗……真遗憾。
+【喜多川　佑介】还剩〔得分〕分吗……真遗憾。
     «ID MSG_BatonTouchGet_Bad_Yu  对话»
 
-【喜多川　佑介】还剩[var 0]……真可惜。
+【喜多川　佑介】还剩〔得分〕……真可惜。
     这游戏真不简单啊……
     «ID MSG_BatonTouchGet_BigBad_4  对话»
 
@@ -319,11 +319,11 @@
     我们很默契吧？
     «ID MSG_BatonTouchGet_Good_M_2  对话»
 
-【新岛　真】剩下[var 0]分……
+【新岛　真】剩下〔得分〕分……
     感觉真不容易。
     «ID MSG_BatonTouchGet_Bad_Ma  对话»
 
-【新岛　真】剩下[var 0]分……不太理想呢。
+【新岛　真】剩下〔得分〕分……不太理想呢。
     抱歉，是我努力不足。
     «ID MSG_BatonTouchGet_BigBad_5  对话»
 
@@ -337,10 +337,10 @@
     我们太完美啦！
     «ID MSG_BatonTouchGet_Good_F  对话»
 
-【佐仓　双叶】竟然剩下[var 0]分……真可惜。
+【佐仓　双叶】竟然剩下〔得分〕分……真可惜。
     «ID MSG_BatonTouchGet_Bad_Fu  对话»
 
-【佐仓　双叶】竟然剩下[var 0]分……有点受打击。
+【佐仓　双叶】竟然剩下〔得分〕分……有点受打击。
     «ID MSG_BatonTouchGet_BigBad_6  对话»
 
 【奥村　春】真、真厉害……！
@@ -353,10 +353,10 @@
     我们很努力呢！
     «ID MSG_BatonTouchGet_Good_H  对话»
 
-【奥村　春】剩下[var 0]分啊……真可惜呢。
+【奥村　春】剩下〔得分〕分啊……真可惜呢。
     «ID MSG_BatonTouchGet_Bad_Ha  对话»
 
-【奥村　春】剩下[var 0]分啊……真可惜呢。
+【奥村　春】剩下〔得分〕分啊……真可惜呢。
     对不起，可能是我扯了后腿。
     «ID MSG_BatonTouchGet_BigBad_7  对话»
 
@@ -370,10 +370,10 @@
     我们俩似乎挺合得来呢。
     «ID MSG_BatonTouchGet_Good_A_2  对话»
 
-【明智　吾郎】还剩[var 0]分吗……真可惜。
+【明智　吾郎】还剩〔得分〕分吗……真可惜。
     «ID MSG_BatonTouchGet_Bad_Ak  对话»
 
-【明智　吾郎】剩下[var 0]分……真可惜。
+【明智　吾郎】剩下〔得分〕分……真可惜。
     究竟为什么会失败呢？
     «ID MSG_BatonTouchGet_BigBad_8  对话»
 
@@ -387,19 +387,19 @@
     这代表我们配合得很好吗！？
     «ID MSG_BatonTouchGet_Good_Y_2  对话»
 
-【芳泽　堇】还剩[var 0]分……真可惜呢。
+【芳泽　堇】还剩〔得分〕分……真可惜呢。
     «ID MSG_BatonTouchGet_Bad_Yo  对话»
 
-【芳泽　堇】还剩[var 0]分……真可惜呢。
+【芳泽　堇】还剩〔得分〕分……真可惜呢。
     呜呜……非常抱歉。
     «ID MSG_BatonTouchGet_BigBad_9  对话»
 
-〔旁白〕提升[var 0]的『换手级别』！
+〔旁白〕提升〔角色名〕的『换手级别』！
     强化接受『换手』时的效果！
     攻击力上升，能恢复ＨＰ！
     «ID SYS_BatonTouchGet_Rank2  对话»
 
-〔旁白〕提升[var 0]的『换手级别』！
+〔旁白〕提升〔角色名〕的『换手级别』！
     强化接受『换手』时的效果！
     攻击力与ＨＰ恢复量提升得更多了！
     另外，连续发生换手时，
@@ -423,7 +423,7 @@
     «ID MND_DartsHeroBatonInfo  对话»
 
 【摩尔加纳】集中精神投飞镖，
-    似乎磨练了[stIcon 2][stLabel 2]呢。
+    似乎磨练了灵巧呢。
     «ID MSG_Minigame_Success_Kiy  对话»
 
 【摩尔加纳】嗯，怎么说呢……下次加油吧！
@@ -433,30 +433,30 @@
     这个地方挺不错的嘛。
     «ID MSG_DartsEnd_Moru  对话»
 
-【坂本　龙司】[coop 2 2 3][coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 9 2 9][coop 10 2 8][coop 33 2 10]大家聚在一起玩果然很热闹！
+【坂本　龙司】大家聚在一起玩果然很热闹！
     «ID MSG_DartsEnd_Ryuji  对话»
 
-【高卷　杏】[coop 2 2 3][coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 9 2 9][coop 10 2 8][coop 33 2 10]呼……虽然好紧张，不过真的好好玩哦！
+【高卷　杏】呼……虽然好紧张，不过真的好好玩哦！
     «ID MSG_DartsEnd_Anne  对话»
 
-【喜多川　佑介】[coop 2 2 3][coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 9 2 9][coop 10 2 8][coop 33 2 10]投飞镖的感觉……还不错呢。
+【喜多川　佑介】投飞镖的感觉……还不错呢。
     «ID MSG_DartsEnd_Yusuke  对话»
 
-【新岛　真】[coop 2 2 3][coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 9 2 9][coop 10 2 8][coop 33 2 10]每次调整姿势的感觉……
+【新岛　真】每次调整姿势的感觉……
     我还挺喜欢的。
     «ID MSG_DartsEnd_Makoto  对话»
 
-【佐仓　双叶】[coop 2 2 3][coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 9 2 9][coop 10 2 8][coop 33 2 10]好像在当忍者呢！
+【佐仓　双叶】好像在当忍者呢！
     这个好好玩！
     «ID MSG_DartsEnd_Futaba  对话»
 
-【奥村　春】[coop 2 2 3][coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 9 2 9][coop 10 2 8][coop 33 2 10]大家一起玩，气氛就变得很热闹呢。
+【奥村　春】大家一起玩，气氛就变得很热闹呢。
     «ID MSG_DartsEnd_Haru  对话»
 
-【明智　吾郎】[coop 2 2 3][coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 9 2 9][coop 10 2 8][coop 33 2 10]大家看起来玩得很开心呢。
+【明智　吾郎】大家看起来玩得很开心呢。
     «ID MSG_DartsEnd_Akechi  对话»
 
-【芳泽　堇】[coop 2 2 3][coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 9 2 9][coop 10 2 8][coop 33 2 10]该怎么说呢，燃烧起来了！
+【芳泽　堇】该怎么说呢，燃烧起来了！
     是灵魂在燃烧！
     «ID MSG_DartsEnd_Yoshizawa  对话»
 

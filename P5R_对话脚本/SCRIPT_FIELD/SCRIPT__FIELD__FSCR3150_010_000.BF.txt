@@ -37,19 +37,19 @@
     老板，谢谢招待。
     «ID MSG_Curry_AkechiGoHome_C  对话»
 
-【摩尔加纳】拜托川上会花费[var 0]元哦？
+【摩尔加纳】拜托川上会花费〔金额〕元哦？
     手上的钱不够吧。
     «ID MSG_TeacherOrder_NoMoney  对话»
 
-〔旁白〕叫川上需要[var 0]元。
+〔旁白〕叫川上需要〔金额〕元。
     现在手头没有……
     «ID MND_TeacherOrder_NoMoney  对话»
 
-【摩尔加纳】那个老师，叫她要花费[var 0]元对吧？
+【摩尔加纳】那个老师，叫她要花费〔金额〕元对吧？
     就算这样也行吗？
     «ID MSG_TeaCherOrder_Think  对话»
 
-〔旁白〕叫川上需要花费[var 0]元……
+〔旁白〕叫川上需要花费〔金额〕元……
     «ID MND_TeaCherOrder_Think  对话»
 
 【选项】SEL_TeacherOrder

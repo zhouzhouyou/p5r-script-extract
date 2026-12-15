@@ -15,7 +15,7 @@
     ▸ 不躲开
     «ID TIMELIMIT_C_SEL  选项»
 
-〔旁白〕现在的自己没有[stIcon 3][stLabel 3]……！
+〔旁白〕现在的自己没有勇气……！
     «ID MSG_PARA_SHORT  对话»
 
 〔旁白〕不行……！

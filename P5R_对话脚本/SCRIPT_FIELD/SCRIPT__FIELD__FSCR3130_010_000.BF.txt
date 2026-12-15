@@ -81,15 +81,15 @@
     «ID MND_BookSelect_EndBook  对话»
 
 【摩尔加纳】那本书好像很艰深……
-    依你现在的[stIcon 0][stLabel 0]可能会看不懂。
+    依你现在的知识可能会看不懂。
     «ID MSG_NG_Atama  对话»
 
-〔旁白〕要读[var 0]的话
-    得先拥有[stLvLabel 0 3]程度的[stIcon 0][stLabel 0]才行。
+〔旁白〕要读〔书名〕的话
+    得先拥有等级3程度的知识才行。
     «ID SYS_NG_Atama  对话»
 
-〔旁白〕要读[var 0]的话
-    得先拥有[stLvLabel 0 2]程度的[stIcon 0][stLabel 0]才行。
+〔旁白〕要读〔书名〕的话
+    得先拥有等级2程度的知识才行。
     «ID SYS_NG_Atama_rank2  对话»
 
 〔旁白〕由于读了速读书，

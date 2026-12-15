@@ -18,7 +18,7 @@
     去座位上坐吧。
     «ID MSG_CinemaOK  对话»
 
-【摩尔加纳】别再看『[var 7]』了吧……
+【摩尔加纳】别再看『〔电影名〕』了吧……
     期待下一部作品吧。
     «ID MSG_CinemaWatched  对话»
 
@@ -49,51 +49,51 @@
     现在看肯定更有趣。
     «ID MSG_CINEMA_BOOK  对话»
 
-【摩尔加纳】『[var 7]』现在正在上映，
+【摩尔加纳】『〔电影名〕』现在正在上映，
     要再看一遍吗？
     «ID MSG_COMMENT_2ndINFO  对话»
 
 【摩尔加纳】现在这个时间的话……
-    正好可以看『[var 7]』这部电影。
+    正好可以看『〔电影名〕』这部电影。
     黑帮的老大其实是一名善良而溺爱孩子的父亲，
     从而导致了家庭没落的悲剧故事……
     «ID MSG_COMMENT_LIST11_12_IN  对话»
 
 【摩尔加纳】现在这个时间的话……
-    正好可以看『[var 7]』这部电影。
+    正好可以看『〔电影名〕』这部电影。
     主角的挚友被忍者所杀，为了报仇
     乘坐时光机器回到过去学习忍术的故事……
     «ID MSG_COMMENT_LIST13_14_IN  对话»
 
 【摩尔加纳】现在这个时间的话……
-    正好可以看『[var 7]』这部电影。
+    正好可以看『〔电影名〕』这部电影。
     集中营的俘虏们在圣诞节
     遭遇到严酷任务的故事……
     «ID MSG_COMMENT_LIST15_16_IN  对话»
 
 【摩尔加纳】现在这个时间的话……
-    正好可以看『[var 7]』这部电影。
+    正好可以看『〔电影名〕』这部电影。
     四茶电影１６
     第三学期新增的新电影
     «ID MSG_COMMENT_LIST16_INFO  对话»
 
-〔旁白〕好像能从这部电影中学习到何谓[stIcon 0][stLabel 0]……
+〔旁白〕好像能从这部电影中学习到何谓知识……
     «ID MND_Sentou_ParamInfo_Chi  对话»
 
 〔旁白〕就算看了这部电影，
-    也学不到更多[stIcon 0][stLabel 0]了吧……
+    也学不到更多知识了吧……
     «ID MND_Sentou_ParamEndInfo_  对话»
 
-〔旁白〕好像能从这部电影中学习到何谓[stIcon 3][stLabel 3]……
+〔旁白〕好像能从这部电影中学习到何谓勇气……
     «ID MND_Sentou_ParamInfo_Dok  对话»
 
 〔旁白〕就算看了这部电影，
-    也学不到更多[stIcon 3][stLabel 3]了吧……
+    也学不到更多勇气了吧……
     «ID MND_Sentou_ParamEndInfo__2  对话»
 
-〔旁白〕好像能从这部电影中学习到何谓[stIcon 4][stLabel 4]……
+〔旁白〕好像能从这部电影中学习到何谓体贴……
     «ID MND_Sentou_ParamInfo_Yas  对话»
 
 〔旁白〕就算看了这部电影，
-    也学不到更多[stIcon 4][stLabel 4]了吧……
+    也学不到更多体贴了吧……
     «ID MND_Sentou_ParamEndInfo__3  对话»

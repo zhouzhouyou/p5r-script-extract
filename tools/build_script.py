@@ -15,6 +15,8 @@ import re
 import sys
 import collections
 
+import tag_infer
+
 # Paths are derived from this file's location so the tools work from any checkout:
 #   <root>/tools/build_script.py  ->  <root>/_staging/decompiled, <root>/P5R_对话脚本
 # Override with the P5R_ROOT environment variable if needed.
@@ -207,6 +209,25 @@ SPEAKER_FIXES = {
     '礼司': '坂本　龙司',
 }
 
+# The typo was fixed inside _staging in an earlier pass, so a fresh run no
+# longer sees the wrong characters. Keep the audit trail explicit instead of
+# silently losing it when the text is regenerated.
+HISTORICAL_SPEAKER_FIXES = [
+    ('礼司', '坂本　龙司', 94),
+]
+HISTORICAL_FIXED_FILES = [
+    'BATTLE\\EVENT\\SCRIPT\\0066.BF',
+    'BATTLE\\EVENT\\SCRIPT\\0067.BF',
+    'EVENT_DATA\\SCRIPT\\E900\\E910_999.BF',
+    'EVENT_DATA\\MESSAGE\\E900\\E910_091.BMD',
+    'EVENT_DATA\\MESSAGE\\E100\\E171_001_PV.BMD',
+    'EVENT_DATA\\MESSAGE\\E100\\E171_001.BMD',
+    'SCRIPT\\FIELD\\FSCR1001_102_000.BF',
+    'SCRIPT\\FIELD\\FSCR1001_101_000.BF',
+    'SCRIPT\\FIELD\\FSCR1001_001_000.BF',
+    'SCRIPT\\FIELD\\FSCR1001_000_000.BF',
+]
+
 # number of times each fix actually had to be applied (filled in by main())
 SPEAKER_FIXES_APPLIED = collections.Counter()
 
@@ -310,6 +331,12 @@ def main():
             continue
         dialogs = parse_msg_file(path)
         apply_speaker_fixes(dialogs)
+        # Render engine tags ([var N], [stLabel N], [coop ...] ...) into readable
+        # text; keep the raw text for the keep/filter checks above.
+        for d in dialogs:
+            res = tag_infer.render_dialog(d['text'], d['name'], rel_src,
+                                          d.get('speaker'), d['kind'])
+            d['plain'] = res['plain']
         kept = [d for d in dialogs if keep_dialog(d)]
         for d in kept:
             if d.get('speaker_raw'):
@@ -333,7 +360,7 @@ def main():
             fixed = d.get('speaker_raw')
             if d['kind'] == 'sel':
                 lines.append('【选项】' + d['name'])
-                for opt in d['text'].split('\n'):
+                for opt in d['plain'].split('\n'):
                     lines.append('    ▸ ' + opt)
             else:
                 speaker = d['speaker']
@@ -343,7 +370,7 @@ def main():
                     head = '〔主人公〕' if speaker == '0' else '〔说话人{0}〕'.format(speaker)
                 else:
                     head = '【{0}】'.format(speaker)
-                body = d['text'].replace('\n', '\n    ')
+                body = d['plain'].replace('\n', '\n    ')
                 lines.append('{0}{1}'.format(head, body))
             lines.append('    «ID {0}  {1}»'.format(d['name'], '选项' if d['kind'] == 'sel' else '对话'))
             if fixed:
@@ -381,6 +408,15 @@ def main():
                 wrong, SPEAKER_FIXES[wrong], SPEAKER_FIXES_APPLIED[wrong]))
         idx.append('')
         idx.append('共修正 {0} 条，修正处已在正文中以「原始数据中说话人误写作…」标注。'.format(fixed_count))
+        idx.append('')
+    elif HISTORICAL_SPEAKER_FIXES:
+        idx.append('已修正的说话人名（游戏数据本身的错字，非解码问题）:')
+        idx.append('')
+        for wrong, right, cnt in HISTORICAL_SPEAKER_FIXES:
+            idx.append('- 「{0}」→「{1}」  （{2} 条）'.format(wrong, right, cnt))
+        idx.append('')
+        idx.append('共修正 {0} 条；相关文件顶部已以「【译名修正】」标注。'.format(
+            sum(x[2] for x in HISTORICAL_SPEAKER_FIXES)))
         idx.append('')
     for cat in sorted(per_cat):
         idx.append('## ' + cat)

@@ -255,39 +255,39 @@
     会直接表现在球上……真有趣！
     «ID MSG_PlayEnd_Yoshizawa  对话»
 
-【坂本　龙司】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]真开心啊！
+【坂本　龙司】真开心啊！
     下次记得还要找我啊。
     «ID MSG_Happy_Ryuji  对话»
 
-【高卷　杏】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]真的好开心。
+【高卷　杏】真的好开心。
     要再约我哦。
     «ID MSG_Happy_Anne  对话»
 
-【喜多川　佑介】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]已经过了这么久啊……
+【喜多川　佑介】已经过了这么久啊……
     这段时间真够刺激。
     «ID MSG_Happy_Yusuke  对话»
 
-【新岛　真】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]真开心。
+【新岛　真】真开心。
     你下次还要约我哦。
     «ID MSG_Happy_Makoto  对话»
 
-【佐仓　双叶】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]这种一喜一忧的感觉……真让人上瘾！
+【佐仓　双叶】这种一喜一忧的感觉……真让人上瘾！
     记得再约我哦！
     «ID MSG_Happy_Futaba  对话»
 
-【奥村　春】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]好开心啊！
+【奥村　春】好开心啊！
     下次再约我哦。
     «ID MSG_Happy_Haru  对话»
 
-【明智　吾郎】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]这消遣很不错呢。
+【明智　吾郎】这消遣很不错呢。
     谢谢你邀我来。
     «ID MSG_Happy_Akechi  对话»
 
-【明智　吾郎】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]台球果然很好玩。
+【明智　吾郎】台球果然很好玩。
     气氛很高涨对吧？
     «ID MSG_Happy_Akechi_Black  对话»
 
-【芳泽　堇】[coop 3 2 6][coop 4 2 7][coop 5 2 5][coop 7 2 4][coop 8 2 2][coop 10 2 8]气氛很热络呢！
+【芳泽　堇】气氛很热络呢！
     下次请再邀我玩！
     «ID MSG_Happy_Yoshizawa  对话»
 
@@ -333,20 +333,20 @@
 
 【摩尔加纳】虽然花式杆法失败了，
     但是也别畏缩，继续挑战吧。
-    对了……如果多打几次[stIcon 2][stLabel 2]
+    对了……如果多打几次灵巧
     或许就会更顺利。
     «ID MSG_TechRankUp_Miss  对话»
 
 〔旁白〕若想成功打出背后击球，
-    就要把[stIcon 2][stLabel 2]提升为[stLvLabel 2 2]才行。
+    就要把灵巧提升为等级2才行。
     «ID SYS_NeedParamRank_Back  对话»
 
 〔旁白〕若想成功打出跳球，
-    就要把[stIcon 2][stLabel 2]提升为[stLvLabel 2 3]才行。
+    就要把灵巧提升为等级3才行。
     «ID SYS_NeedParamRank_Jump  对话»
 
 〔旁白〕若想成功打出剁杆，
-    就要把[stIcon 2][stLabel 2]提升为[stLvLabel 2 5]才行。
+    就要把灵巧提升为等级5才行。
     «ID SYS_NeedParamRank_Masse  对话»
 
 【摩尔加纳】大家玩得开心比什么都重要啊。
@@ -378,7 +378,7 @@
 
 【穿着简便的店长】若你想更了解台球，
     我有本书可以推荐给你。
-    『[var 0]』这本书。
+    『〔书名〕』这本书。
     从基础到应用都写得很清楚。
     «ID MSG_TenchoInfo_1st_002  对话»
 
@@ -412,7 +412,7 @@
     我想对你会很有帮助的。
     «ID MSG_TenchoInfo_2nd_003  对话»
 
-【摩尔加纳】剁杆吗……你对[stIcon 2][stLabel 2]有自信的话，
+【摩尔加纳】剁杆吗……你对灵巧有自信的话，
     下次来挑战看看吧！
     «ID MSG_TenchoInfo_2nd_010  对话»
 
