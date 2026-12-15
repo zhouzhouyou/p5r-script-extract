@@ -3,23 +3,39 @@ bin/
 obj/
 __pycache__/
 *.pyc
-*.user
-*.suo
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+node_modules/
+dist/
+build/
+coverage/
 
-# 反编译中间产物（体积大、可由 _tools 重新生成，故不入库）
+# 反编译中间产物（体积大、可由 tools 重新生成，故不入库）
 _staging/
-!samples/
 
-# 上游工具的本地副本（GPL，不重新分发；见 SOURCES.md）
+# 仅本地保留的格式样例与上游参考资料（不入库；上游出处见 SOURCES.md）
+samples/
+tools/reference/
 upstream-source/
 
-# 本地草稿与调试
+# 本地草稿、临时导出与调试
+PROJECT-CARDS.md
+.ptc-repl-*
 _probe/
-_repo/
+screenshots/
 *.log
 AtlusScriptCompiler.log
 *.tmp
 *.bak
+*.swp
+*~
+
+# 环境与本地配置
+.env
+.env.*
+!.env.example
 
 # 编辑器 / 系统
 .vs/

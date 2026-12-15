@@ -73,9 +73,9 @@
     «ID MSG_BOOK_SYS_START_RE  对话»
 
 【选项】SEL_StartThink
-    ▸ 借书[bitflag 0 0 106 1]
-    ▸ 还书[bitflag 0 0 106 1]
-    ▸ 没事[bitflag 0 0 106 1]
+    ▸ 借书
+    ▸ 还书
+    ▸ 没事
     «ID SEL_StartThink  选项»
 
 【担任图书委员的女学生】……只能借１本书。
@@ -95,7 +95,7 @@
 【担任图书委员的女学生】……你现在没有借任何书呀？
     «ID MSG_Error_NotHaveRentalB  对话»
 
-【担任图书委员的女学生】……你要归还[var 0]吗？
+【担任图书委员的女学生】……你要归还〔书名〕吗？
     «ID MSG_Return_BookTitleConf  对话»
 
 【担任图书委员的女学生】……感谢归还。
@@ -106,9 +106,9 @@
     «ID MSG_BOOK_SYS_BACK  对话»
 
 【选项】MSG_BOOK_SYS_BACK_SEL
-    ▸ [var 0][bitflag 0 0 106 1]
-    ▸ [var 1][bitflag 0 0 106 1]
-    ▸ 还是算了[bitflag 0 0 106 1]
+    ▸ 〔选项名〕
+    ▸ 〔选项名〕
+    ▸ 还是算了
     «ID MSG_BOOK_SYS_BACK_SEL  选项»
 
 【摩尔加纳】要还回去吗？
@@ -119,21 +119,21 @@
     «ID MSG_BOOK_RETURN_STOP_NPC  对话»
 
 【选项】MSG_BOOK_RETURN_STOP_SEL
-    ▸ 归还[bitflag 0 0 106 1]
-    ▸ 不归还[bitflag 0 0 106 1]
+    ▸ 归还
+    ▸ 不归还
     «ID MSG_BOOK_RETURN_STOP_SEL  选项»
 
 【选项】SEL_ReturnOrNot
-    ▸ 归还[bitflag 0 0 106 1]
-    ▸ 不归还[bitflag 0 0 106 1]
+    ▸ 归还
+    ▸ 不归还
     «ID SEL_ReturnOrNot  选项»
 
 【担任图书委员的女学生】……那么，
-    请归还[var 0]。
+    请归还〔书名〕。
     «ID MSG_BOOK_RETURN_BOOK_A_G  对话»
 
 【担任图书委员的女学生】……那么，
-    请归还[var 1]。
+    请归还〔书名〕。
     «ID MSG_BOOK_RETURN_BOOK_B_G  对话»
 
 【担任图书委员的女学生】……确定不看了吗？
@@ -144,7 +144,7 @@
     有问题可以再来问我。
     «ID MSG_BOOK_SYS_NOT_USE  对话»
 
-【摩尔加纳】[var 20]啊？
+【摩尔加纳】〔书名〕啊？
     感觉是很有趣的书呢！
     «ID MSG_BOOK_SYS_RENTAL_TITL  对话»
 
@@ -163,7 +163,7 @@
     下次再来吧。
     «ID MSG_SpeedBook_SetRemind  对话»
 
-【摩尔加纳】还没看完[var 0]……
+【摩尔加纳】还没看完〔书名〕……
     要先还回去吗？
     «ID MSG_BOOK_Change_yet  对话»
 
@@ -173,7 +173,7 @@
     «ID SEL_Change  选项»
 
 【担任图书委员的女学生】感谢归还
-    [var 0]。
+    〔书名〕。
     那么，你是否要
     再借别的书呢？
     «ID MSG_BOOK_Change_Seito  对话»

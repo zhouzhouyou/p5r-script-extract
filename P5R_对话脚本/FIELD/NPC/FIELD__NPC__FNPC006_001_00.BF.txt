@@ -3182,13 +3182,13 @@
     呜哇，好恶心。
     «ID quest52_hint_talk_00_03b  对话»
 
-〔旁白〕多亏流出来的[stIcon 1][stLabel 1]，
+〔旁白〕多亏流出来的魅力，
     也许能探听女性的事情……！
     «ID quest52_hint_sinjyo_00a  对话»
 
 〔旁白〕遭受了冷嘲热讽呢……
     看起来她似乎是用外表判断别人的类型。
-    如果能『不断涌现』[stIcon 1][stLabel 1]，
+    如果能『不断涌现』魅力，
     就不用害怕了吧……
     «ID quest52_hint_sinjyo_00b  对话»
 

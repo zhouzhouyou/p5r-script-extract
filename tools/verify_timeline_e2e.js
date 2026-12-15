@@ -1,5 +1,5 @@
 // End-to-end check: real reader data -> timeline renderer.
-// Run: node _tools/verify_timeline_e2e.js
+// Run: node tools/verify_timeline_e2e.js
 'use strict';
 
 const fs = require('fs');
@@ -22,6 +22,7 @@ function mkEl(tag, cls, text){
     children: [], dataset: {}, style: {},
     classList: { toggle(){}, add(){}, contains(){ return false; } },
     appendChild(c){ e.children.push(c); return c; },
+    insertBefore(c, ref){ const i = ref ? e.children.indexOf(ref) : -1; if(i >= 0) e.children.splice(i, 0, c); else e.children.push(c); return c; },
     get innerHTML(){ return ''; },
     set innerHTML(v){ e._html = v; },
     addEventListener(){},
@@ -39,7 +40,9 @@ const sandbox = {
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(['sameItem','commonSuffixLen','dlgNode','optionsOf','joinNote',
-                 'timelineNode','countRefs','mustShow','countItemRefs','timelineAligned','renderTimeline'].map(grab).join('\n\n'), sandbox);
+                 'plainOf','condToggle','buildDynBox','timelineHasContent','appendTimelineItem',
+                 'timelineNode','countRefs','mustShow',
+                 'countItemRefs','timelineAligned','renderTimeline'].map(grab).join('\n\n'), sandbox);
 
 function texts(node, out){
   out = out || [];
@@ -63,6 +66,31 @@ function findAll(node, cls, out){
   (node.children || []).forEach(c => findAll(c, cls, out));
   return out;
 }
+function click(node){
+  if(node && node.onclick) node.onclick({ stopPropagation(){} });
+}
+// Anything that looks like a raw flow condition expression. The default
+// reading view must not contain these; they live behind the condition toggles.
+const RAW_COND = /[A-Za-z_]\w*\s*(?:==|!=|>=|<=)|\b(?:BIT_CHK|CHK_DAYS|CHK_|FLD_|GET_|TBL_|CMM_|CHAT_|AI_)\w*|\bsVar\d+\b|\bvar\d+\b/;
+// Only inspect UI slots that may hold flow conditions. Dialogue lines (.say) and
+// message IDs (.ref) can legitimately contain words like FLD_… / CHAT_… and
+// must not be mistaken for a raw condition.
+const COND_CLASSES = new Set(['tlBranchHead','tlBranchLabel','tlBranchCond',
+  'tlDynHead','tlDynToggle','tlCondLine','tlDynCond','tlSelectHead']);
+function visibleText(node, out){
+  out = out || [];
+  if(!node) return out;
+  if(node.style && node.style.display === 'none') return out;
+  const cls = String(node.className || '').split(/\s+/);
+  if(cls.some(c => COND_CLASSES.has(c)) && typeof node.textContent === 'string' && node.textContent){
+    out.push(node.textContent);
+    // Do not descend: children of these slots are already covered by
+    // textContent in a real DOM; in the stub they have no own text.
+    return out;
+  }
+  (node.children || []).forEach(c => visibleText(c, out));
+  return out;
+}
 
 const index = JSON.parse(fs.readFileSync(path.join(ROOT,'reader','data','index.json'), 'utf8'));
 console.log('index.timeline :', JSON.stringify(index.timeline));
@@ -74,6 +102,9 @@ let choiceBranches = 0, stateBranches = 0;
 let stateBranchRows = 0, choiceBranchRows = 0;
 let foldedChains = 0, foldedRows = 0;
 let hiddenSelections = 0, hiddenChoiceBranches = 0;
+let rawCondVisible = 0, condToggles = 0, condRevealed = 0, condToggleProblems = 0;
+let dynScenes = 0, dynToggles = 0, dynDefaultLeak = 0, dynRevealed = 0, dynProblems = 0;
+let revealedSamples = [];
 const samples = [];
 
 for (const cat of index.categories.map(c => c.id)) {
@@ -97,6 +128,61 @@ for (const cat of index.categories.map(c => c.id)) {
 
     const host = mkEl('div');
     sandbox.renderTimeline(t.seq, host, scene, null, (scene.src||[''])[0]);
+
+    // Default view: raw variable / condition expressions must not be visible.
+    // They are only created in the DOM after clicking a condition toggle.
+    const vtext = visibleText(host, []).join(' ');
+    if(RAW_COND.test(vtext)){
+      rawCondVisible++;
+      problems++;
+      if(rawCondVisible <= 10){
+        const m = vtext.match(RAW_COND);
+        console.log('  !! raw condition visible in', sid, '::', m && m[0]);
+      }
+    }
+    const toggles = findAll(host, 'tlCondToggle');
+    condToggles += toggles.length;
+    if(toggles.length){
+      // reveal one group per scene (all groups for the first few scenes) and
+      // verify the raw text is actually reachable, not merely hidden for good.
+      const sample = condRevealed < 30;
+      const use = sample ? toggles.slice(0, 1) : [];
+      use.forEach(btn => {
+        click(btn);
+        const lists = findAll(host, 'tlCondList');
+        if(!lists.length || !findAll(host, 'tlCondLine').length){
+          condToggleProblems++;
+          problems++;
+          console.log('  !! condition toggle revealed nothing in', sid);
+        }else{
+          condRevealed++;
+          if(revealedSamples.length < 3) revealedSamples.push({sid, lines: findAll(host,'tlCondLine').map(n=>n.textContent).slice(0,3)});
+        }
+      });
+    }
+    // Unresolved conditions (tl.dyn) are shown by openScene via buildDynBox:
+    // collapsed summary by default; raw expressions only after a click.
+    if(t.dyn && t.dyn.length){
+      dynScenes++;
+      const dbox = sandbox.buildDynBox(t.dyn, null);
+      dynToggles++;
+      const dhead = findAll(dbox, 'tlDynToggle')[0];
+      const defaultLeak = JSON.stringify(dbox).match(/BIT_CHK|CHK_|FLD_|sVar\d|tlDynCond/);
+      if(!dhead || defaultLeak){
+        dynDefaultLeak++;
+        problems++;
+        if(dynDefaultLeak <= 5) console.log('  !! dyn conditions leak by default in', sid);
+      }else if(dynRevealed < 20){
+        click(dhead);
+        dynRevealed++;
+        const lines = findAll(dbox, 'tlDynCond');
+        if(lines.length !== t.dyn.length){
+          dynProblems++;
+          problems++;
+          console.log('  !! dyn reveal count mismatch in', sid, lines.length, '!=', t.dyn.length);
+        }
+      }
+    }
     branchBoxes += findAll(host, 'tlBranch').length;
     selBoxes    += findAll(host, 'tlSelect').length;
     joins       += findAll(host, 'tlJoin').length;
@@ -225,6 +311,12 @@ console.log('  join points          :', joins);
 console.log('  folded state chains  :', foldedChains, '(rows hidden by default:', foldedRows + ')');
 console.log('  hidden choices       :', hiddenSelections,
             '| hidden choice rows:', hiddenChoiceBranches, '(both must be 0)');
+console.log('default raw conditions :', rawCondVisible, '(must be 0)')
+console.log('condition toggles      :', condToggles,
+            '| revealed samples:', condRevealed, '| toggle problems:', condToggleProblems);
+console.log('dyn condition scenes   :', dynScenes,
+            '| default leaks:', dynDefaultLeak, '| revealed samples:', dynRevealed,
+            '| mismatch:', dynProblems);
 console.log('  单项确认 lines        :', oneOptConfirms);
 console.log('dialog refs resolvable :', refsOk + '/' + refsTotal,
             '(' + (100*refsOk/refsTotal).toFixed(1) + '%)');
@@ -235,5 +327,12 @@ for (const s of samples) {
   console.log('    labels :', JSON.stringify(s.labels.slice(0, 8)));
   console.log('    spoken :', JSON.stringify(s.spoken.slice(0,4)));
 }
+for (const s of revealedSamples) {
+  console.log('--- revealed conditions: ' + s.sid);
+  console.log('    ' + JSON.stringify(s.lines));
+}
 
-process.exit(problems ? 1 : 0);
+const rawOk = rawCondVisible === 0 && dynDefaultLeak === 0;
+const ok = problems === 0 && rawOk && condRevealed > 0 && dynRevealed > 0;
+console.log('\nRESULT:', ok ? 'PASS' : 'FAIL');
+process.exit(ok ? 0 : 1);

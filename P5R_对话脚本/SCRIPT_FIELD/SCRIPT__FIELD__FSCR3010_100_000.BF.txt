@@ -26,11 +26,11 @@
     «ID MSG_CHANGE_BED_START_RE  对话»
 
 【选项】SEL_CHANGE_BED_START
-    ▸ [var 0]
-    ▸ [var 1]
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 还是算了吧
     «ID SEL_CHANGE_BED_START  选项»
 
@@ -41,11 +41,11 @@
     «ID MSG_CHANGE_SOFA_START_RE  对话»
 
 【选项】SEL_CHANGE_SOFA_START
-    ▸ [var 0]
-    ▸ [var 1]
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 恢复原状
     ▸ 还是算了吧
     «ID SEL_CHANGE_SOFA_START  选项»
@@ -66,11 +66,11 @@
     «ID MSG_CHANGE_CTN_START_RE  对话»
 
 【选项】SEL_CHANGE_CTN_START
-    ▸ [var 0]
-    ▸ [var 1]
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 拆下窗帘
     ▸ 还是算了吧
     «ID SEL_CHANGE_CTN_START  选项»
@@ -82,11 +82,11 @@
     «ID MSG_CHANGE_HNG_START_RE  对话»
 
 【选项】SEL_CHANGE_HNG_START
-    ▸ [var 0]
-    ▸ [var 1]
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 拆下吊饰
     ▸ 还是算了吧
     «ID SEL_CHANGE_HNG_START  选项»
@@ -107,11 +107,11 @@
     «ID MSG_CHANGE_CPT_START_RE  对话»
 
 【选项】SEL_CHANGE_CPT_START
-    ▸ [var 0]
-    ▸ [var 1]
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 移走地毯
     ▸ 还是算了吧
     «ID SEL_CHANGE_CPT_START  选项»
@@ -123,11 +123,11 @@
     «ID MSG_CHANGE_ORN_START_RE  对话»
 
 【选项】SEL_CHANGE_ORN_START
-    ▸ [var 0]
-    ▸ [var 1]
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 移开摆饰
     ▸ 还是算了吧
     «ID SEL_CHANGE_ORN_START  选项»
@@ -139,16 +139,16 @@
 〔旁白〕现在床的周围空无一物。
     «ID Bed_Choice_mes00  对话»
 
-〔旁白〕现在挂着『[var 0]』，
+〔旁白〕现在挂着『〔装饰名〕』，
     没有放置任何香氛。
     «ID Bed_Choice_mes01  对话»
 
 〔旁白〕目前没铺床单，
-    放置着『[var 1]』。
+    放置着『〔装饰名〕』。
     «ID Bed_Choice_mes02  对话»
 
-〔旁白〕现在挂着『[var 0]』，
-    放着『[var 1]』。
+〔旁白〕现在挂着『〔装饰名〕』，
+    放着『〔装饰名〕』。
     «ID Bed_Choice_mes03  对话»
 
 【选项】Bed_Choice_main_SEL
@@ -161,11 +161,11 @@
     «ID Bed_Choice_sub01_mes01  对话»
 
 【选项】Bed_Choice_sub01_SEL
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 移走床单
     ▸ 还是算了
     «ID Bed_Choice_sub01_SEL  选项»
@@ -186,11 +186,11 @@
     «ID Bed_Choice_sub02_mes01  对话»
 
 【选项】Bed_Choice_sub02_SEL
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 不放香氛
     ▸ 还是算了
     «ID Bed_Choice_sub02_SEL  选项»
@@ -198,16 +198,16 @@
 〔旁白〕现在沙发周围空无一物。
     «ID Sofa_Choice_mes00  对话»
 
-〔旁白〕目前沙发是『[var 0]』，
+〔旁白〕目前沙发是『〔装饰名〕』，
     没有贴任何海报。
     «ID Sofa_Choice_mes01  对话»
 
 〔旁白〕目前沙发维持原状，
-    墙壁上贴着『[var 1]』。
+    墙壁上贴着『〔装饰名〕』。
     «ID Sofa_Choice_mes02  对话»
 
-〔旁白〕目前沙发是『[var 0]』，
-    墙壁上贴着『[var 1]』。
+〔旁白〕目前沙发是『〔装饰名〕』，
+    墙壁上贴着『〔装饰名〕』。
     «ID Sofa_Choice_mes03  对话»
 
 【选项】Sofa_Choice_main_SEL
@@ -220,11 +220,11 @@
     «ID Sofa_Choice_sub01_mes01  对话»
 
 【选项】Sofa_Choice_sub01_SEL
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 取下沙发套
     ▸ 还是算了
     «ID Sofa_Choice_sub01_SEL  选项»
@@ -233,11 +233,11 @@
     «ID Sofa_Choice_sub02_mes01  对话»
 
 【选项】Sofa_Choice_sub02_SEL
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 移走海报
     ▸ 还是算了
     «ID Sofa_Choice_sub02_SEL  选项»
@@ -245,16 +245,16 @@
 〔旁白〕现在窗边空无一物。
     «ID Wind_Choice_mes00  对话»
 
-〔旁白〕目前有『[var 0]』，
+〔旁白〕目前有『〔装饰名〕』，
     没有任何装饰。
     «ID Wind_Choice_mes01  对话»
 
 〔旁白〕目前不装窗帘，
-    装饰着『[var 1]』。
+    装饰着『〔装饰名〕』。
     «ID Wind_Choice_mes02  对话»
 
-〔旁白〕目前有『[var 0]』，
-    装饰着『[var 1]』。
+〔旁白〕目前有『〔装饰名〕』，
+    装饰着『〔装饰名〕』。
     «ID Wind_Choice_mes03  对话»
 
 【选项】Wind_Choice_main_SEL
@@ -267,11 +267,11 @@
     «ID Wind_Choice_sub01_mes01  对话»
 
 【选项】Wind_Choice_sub01_SEL
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 拆下窗帘
     ▸ 还是算了
     «ID Wind_Choice_sub01_SEL  选项»
@@ -280,11 +280,11 @@
     «ID Wind_Choice_sub02_mes01  对话»
 
 【选项】Wind_Choice_sub02_SEL
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 什么都不装饰
     ▸ 还是算了
     «ID Wind_Choice_sub02_SEL  选项»
@@ -292,16 +292,16 @@
 〔旁白〕现在地板上空无一物。
     «ID Floor_Choice_mes00  对话»
 
-〔旁白〕现在铺着『[var 0]』，
+〔旁白〕现在铺着『〔装饰名〕』，
     没有装饰任何东西。
     «ID Floor_Choice_mes01  对话»
 
 〔旁白〕目前地板上什么都没铺，
-    放着『[var 1]』。
+    放着『〔装饰名〕』。
     «ID Floor_Choice_mes02  对话»
 
-〔旁白〕目前铺着『[var 0]』，
-    放着『[var 1]』。
+〔旁白〕目前铺着『〔装饰名〕』，
+    放着『〔装饰名〕』。
     «ID Floor_Choice_mes03  对话»
 
 【选项】Floor_Choice_main_SEL
@@ -314,11 +314,11 @@
     «ID Floor_Choice_sub01_mes01  对话»
 
 【选项】Floor_Choice_sub01_SEL
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 什么都不铺
     ▸ 还是算了
     «ID Floor_Choice_sub01_SEL  选项»
@@ -327,11 +327,11 @@
     «ID Floor_Choice_sub02_mes01  对话»
 
 【选项】Floor_Choice_sub02_SEL
-    ▸ [var 2]
-    ▸ [var 3]
-    ▸ [var 4]
-    ▸ [var 5]
-    ▸ [var 6]
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
+    ▸ 〔装饰名〕
     ▸ 什么都不放
     ▸ 还是算了
     «ID Floor_Choice_sub02_SEL  选项»

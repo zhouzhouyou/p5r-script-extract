@@ -12,7 +12,7 @@
     «ID TalkMsg_EN_CONTACT_00  对话»
 
 〔旁白〕哈哈哈，你的朋友处境很危险吧？
-    ……说白了，给我[var 0]元，
+    ……说白了，给我〔金额〕元，
     我也可以大发慈悲～
     «ID TalkMsg_EN_CONTACT_01  对话»
 
@@ -29,7 +29,7 @@
 【选项】TalkSel_EN_CONTACT
     ▸ 知道了
     ▸ 不接受你的要求
-    ▸ 向怪盗联盟求援（剩余[var 5]次）
+    ▸ 向怪盗联盟求援（剩余〔剩余次数〕次）
     ▸ ＰＡＮＴＨＥＲ，拜托了
     «ID TalkSel_EN_CONTACT  选项»
 
@@ -37,7 +37,7 @@
     这次我想要。
     «ID TalkMsg_EN_DECLINE_00  对话»
 
-〔旁白〕这次我想要[var 0]元，
+〔旁白〕这次我想要〔金额〕元，
     为了重要的朋友……应该没问题吧？
     «ID TalkMsg_EN_DECLINE_01  对话»
 
@@ -104,7 +104,7 @@
     «ID TalkMsg_EN_FAKE_CRIED00  对话»
 
 〔旁白〕咦？怎么这样……
-    那[var 0]元也可以。
+    那〔金额〕元也可以。
     «ID TalkMsg_EN_FAKE_CRIED01  对话»
 
 〔旁白〕哇哇哇地吵死了！

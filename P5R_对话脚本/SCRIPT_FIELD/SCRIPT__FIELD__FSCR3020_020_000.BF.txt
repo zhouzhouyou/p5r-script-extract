@@ -75,18 +75,18 @@
     考虑一下计划再行动吧？
     «ID MSG_KawakamiWorkInfo_Day  对话»
 
-【摩尔加纳】今天的你，应该能做[var 0]个吧。
+【摩尔加纳】今天的你，应该能做〔数量〕个吧。
     加油啊。
     «ID MSG_DOUGUDUKURI_PLAYPARA  对话»
 
 【摩尔加纳】多亏你看书掌握了诀窍，
-    现在好像可以做[var 0]个了哦！
+    现在好像可以做〔数量〕个了哦！
     «ID MSG_DOUGUDUKURI_PLAYPARA_2  对话»
 
 【摩尔加纳】有了秋叶原买的工具，
-    现在好像可以做[var 0]个了哦！
+    现在好像可以做〔数量〕个了哦！
     «ID MSG_DOUGUDUKURI_PLAYPARA_3  对话»
 
 【摩尔加纳】书读过了，工具也买了！
-    现在的你好像可以做[var 0]个了哦！
+    现在的你好像可以做〔数量〕个了哦！
     «ID MSG_DOUGUDUKURI_PLAYPARA_4  对话»

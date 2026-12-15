@@ -67,7 +67,7 @@
     «ID MSG_UFO_CatchNG  对话»
 
 【摩尔加纳】这种时候，
-    果然还是要靠[stIcon 2][stLabel 2]呀……
+    果然还是要靠灵巧呀……
     «ID MSG_UFO_CatchNG_kiyou  对话»
 
 【摩尔加纳】干得好！

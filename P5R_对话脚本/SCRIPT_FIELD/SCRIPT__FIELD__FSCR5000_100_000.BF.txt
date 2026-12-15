@@ -4,11 +4,11 @@
 ================================================================================
 
 【选项】DUNGEON_CHECK_SEL
-    ▸ 记录探索情况[bitflag 0 0 106 1]
-    ▸ 想跟大家谈谈[bitflag 0 0 106 1]
-    ▸ 使用道具恢复吧[bitflag 0 0 106 1]
-    ▸ 回到入口吧[bitflag 0 0 106 1]
-    ▸ 继续探索[bitflag 0 0 106 1]
+    ▸ 记录探索情况
+    ▸ 想跟大家谈谈
+    ▸ 使用道具恢复吧
+    ▸ 回到入口吧
+    ▸ 继续探索
     «ID DUNGEON_CHECK_SEL  选项»
 
 【摩尔加纳】你打算怎么样？ＪＯＫＥＲ。
@@ -50,17 +50,17 @@
     «ID DUNGEON_BRIEFING_OR_STAT_4  对话»
 
 【选项】DUNGEON_BRIEFING_OR_STAT_5
-    ▸ 进展如何？[bitflag 0 0 106 1]
-    ▸ 大家的状态如何？[bitflag 0 0 106 1]
+    ▸ 进展如何？
+    ▸ 大家的状态如何？
     ▸ 没什么事
     «ID DUNGEON_BRIEFING_OR_STAT_5  选项»
 
 【选项】AT_DUNGEON_CHECK_SEL
-    ▸ 记录探索情况[bitflag 0 0 106 1]
-    ▸ 想跟大家谈谈[bitflag 0 0 106 1]
-    ▸ 使用道具恢复吧[bitflag 0 0 106 1]
-    ▸ 回到入口吧[bitflag 0 0 106 1]
-    ▸ 继续探索[bitflag 0 0 106 1]
+    ▸ 记录探索情况
+    ▸ 想跟大家谈谈
+    ▸ 使用道具恢复吧
+    ▸ 回到入口吧
+    ▸ 继续探索
     «ID AT_DUNGEON_CHECK_SEL  选项»
 
 【坂本　龙司】好，那就出发吧。
@@ -101,8 +101,8 @@
     «ID SAFEROOM_GOTO_ENTRANCE_P_2  对话»
 
 【选项】SAFEROOM_GOTO_ENTRANCE_S
-    ▸ 回去吧[bitflag 0 0 106 1]
-    ▸ 等一下[bitflag 0 0 106 1]
+    ▸ 回去吧
+    ▸ 等一下
     «ID SAFEROOM_GOTO_ENTRANCE_S  选项»
 
 【摩尔加纳】那么，就回去吧。
@@ -359,31 +359,31 @@
     但我还很有精神哦。
     «ID PARTY_ALL_NORMAL_01_PC10 [  对话»
 
-【坂本　龙司】剩余天数还剩[var 1]天啦。
+【坂本　龙司】剩余天数还剩〔剩余天数〕天啦。
     «ID PARTY_LIMIT_CHECK_01_PC0  对话»
 
-【摩尔加纳】距离期限还剩[var 1]天哦。
+【摩尔加纳】距离期限还剩〔剩余天数〕天哦。
     «ID PARTY_LIMIT_CHECK_01_PC0_2  对话»
 
-【高卷　杏】距离期限还剩[var 1]天了呀。
+【高卷　杏】距离期限还剩〔剩余天数〕天了呀。
     «ID PARTY_LIMIT_CHECK_01_PC0_3  对话»
 
-【喜多川　佑介】距离期限还剩[var 1]天啊……
+【喜多川　佑介】距离期限还剩〔剩余天数〕天啊……
     «ID PARTY_LIMIT_CHECK_01_PC0_4  对话»
 
-【新岛　真】距离确保路线的期限还剩[var 1]天。
+【新岛　真】距离确保路线的期限还剩〔剩余天数〕天。
     «ID PARTY_LIMIT_CHECK_01_PC0_5  对话»
 
-【佐仓　双叶】先确认一下，距离期限还剩[var 1]天！
+【佐仓　双叶】先确认一下，距离期限还剩〔剩余天数〕天！
     «ID PARTY_LIMIT_CHECK_01_PC0_6  对话»
 
-【奥村　春】剩余天数还剩[var 1]天哦。
+【奥村　春】剩余天数还剩〔剩余天数〕天哦。
     «ID PARTY_LIMIT_CHECK_01_PC0_7  对话»
 
-【明智　吾郎】距离期限剩余[var 1]天哦。
+【明智　吾郎】距离期限剩余〔剩余天数〕天哦。
     «ID PARTY_LIMIT_CHECK_01_PC0_8  对话»
 
-【sumi 10 0】距离期限只剩下[var 1]天了呢。
+【sumi 10 0】距离期限只剩下〔剩余天数〕天了呢。
     «ID PARTY_LIMIT_CHECK_01_PC1 [  对话»
 
 【坂本　龙司】还剩很多天呢，
@@ -710,12 +710,12 @@
 
 【摩尔加纳】话说，约瑟好像说过只要一离开印象空间，
     花朵就会消失的呢……
-    现在身上好像还带着[var 0]朵，
+    现在身上好像还带着〔花朵数〕朵，
     要先撤退吗？ＪＯＫＥＲ。
     «ID ATD_EXIT_REMIND_FLOWER_V_2  对话»
 
 【摩尔加纳】嗯？你要撤退了吗？
-    现在你身上还带着着[var 0]朵花，
+    现在你身上还带着着〔花朵数〕朵花，
     直接离开印象空间的话，花可是会消失的哦？
     «ID ATD_EXIT_REMIND_FLOWER_V_3  对话»
 

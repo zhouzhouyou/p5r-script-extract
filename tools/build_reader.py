@@ -9,7 +9,7 @@ each scene on three levels (category -> chapter -> scene) and writes:
   reader/data/index.json      scene index + filter vocabulary (small, loaded first)
   reader/data/scenes/*.json   dialog content, one file per category (lazy loaded)
 
-Run from the workspace root:  python _tools/build_reader.py
+Run from the workspace root:  python tools/build_reader.py
 """
 
 import os
@@ -17,6 +17,8 @@ import re
 import json
 import collections
 import importlib.util
+
+import tag_infer
 
 # Paths are derived from this file's location so the tools work from any checkout:
 #   <root>/tools/build_reader.py  ->  <root>/_staging/decompiled, <root>/reader
@@ -345,6 +347,11 @@ def main():
     fixed_labels = {}
     speaker_counter = collections.Counter()
     var_counter = collections.Counter()
+    tag_counts = collections.Counter()
+    tag_var_labels = collections.Counter()
+    tag_var_conf = collections.Counter()
+    tag_var_inferred = 0
+    tag_var_fallback = 0
 
     for path in files:
         rel = os.path.relpath(path, STAGING)
@@ -363,6 +370,25 @@ def main():
         for d in parsed:
             if d.get('speaker_raw'):
                 fixed_labels[d['speaker_raw']] = d['speaker']
+        # Engine tags ([var N], [stLabel N], [coop ...] ...) are kept in the raw
+        # text (d['text']); render_dialog() infers what they mean and produces
+        # the clean reader / plain-text renderings.
+        for d in parsed:
+            res = tag_infer.render_dialog(d['text'], d['name'], rel_src,
+                                          d.get('speaker'), d['kind'])
+            d['clean_reader'] = res['reader']
+            d['clean_plain'] = res['plain']
+            for o in res['occurrences']:
+                tag_counts[o['tag']] += 1
+                if o['tag'] == 'var':
+                    tag_var_labels[o['label']] += 1
+                    tag_var_conf[o['confidence']] += 1
+                    if o.get('fallback'):
+                        tag_var_fallback += 1
+                    else:
+                        tag_var_inferred += 1
+            for h in res['hidden']:
+                tag_counts[h['tag']] += 1
         # Keep EVERY message, including empty / placeholder / debug ones.
         # Dropping any would shift every later dialog down by one and break the
         # index correspondence with .msg.h that the flow-derived timeline relies
@@ -398,7 +424,7 @@ def main():
             times = TIME_WORD.findall(d['name'])
             for v in VAR_TAG.findall(d['text']):
                 var_counter[v] += 1
-            scene['dialogs'].append({
+            dlg_obj = {
                 'i': d['name'],
                 'k': d['kind'],
                 's': who,
@@ -406,7 +432,10 @@ def main():
                 'd': days[0] if days else None,
                 'm': times[0] if times else None,
                 'f': rel_src,
-            })
+            }
+            if d.get('clean_reader') is not None and d['clean_reader'] != d['text']:
+                dlg_obj['c'] = d['clean_reader']
+            scene['dialogs'].append(dlg_obj)
             for x in days:
                 if x not in scene['days']:
                     scene['days'].append(x)
@@ -528,7 +557,8 @@ def main():
         s['count'] = len(s['dialogs'])
         # first line preview used by the scene list
         first = s['dialogs'][0]
-        s['preview'] = (first['t'].replace('\n', ' '))[:60]
+        s['preview'] = (tag_infer.strip_markers(first.get('c', first['t']))
+                        .replace('\n', ' '))[:60]
         s['speakers'] = sorted({d['s'] for d in s['dialogs'] if d['s'] != '旁白'})
         index_scenes.append({
             'id': s['id'], 'c': s['category'], 'ch': s['chapter'], 'chl': s['chapterLabel'],
@@ -546,10 +576,16 @@ def main():
         for s in ordered:
             if s['category'] != cat:
                 continue
+            dlgs = []
+            for d in s['dialogs']:
+                o = {'s': d['s'], 't': d['t'], 'k': d['k'], 'i': d['i'],
+                     'd': d['d'], 'm': d['m'], 'f': d['f']}
+                if 'c' in d:
+                    o['c'] = d['c']
+                dlgs.append(o)
             payload[s['id']] = {
                 'l': s['label'], 'chl': s['chapterLabel'], 'src': s['files'],
-                'dlg': [{'s': d['s'], 't': d['t'], 'k': d['k'], 'i': d['i'],
-                         'd': d['d'], 'm': d['m'], 'f': d['f']} for d in s['dialogs']],
+                'dlg': dlgs,
             }
         outp = os.path.join(READER, 'data', 'scenes', cat + '.json')
         with open(outp, 'w', encoding='utf-8') as fh:
@@ -594,7 +630,35 @@ def main():
                           'source': 'build_timeline.py (from _staging/flow)'}
     else:
         index_timeline = None
-        print('!! timeline.json not found - run _tools/build_timeline.py first')
+        print('!! timeline.json not found - run tools/build_timeline.py first')
+
+    def _guide_count(g):
+        tag = g['tag']
+        if tag == 'var':
+            return tag_counts.get('var', 0)
+        if tag == 'stLabel / stIcon':
+            return tag_counts.get('stLabel', 0) + tag_counts.get('stIcon', 0)
+        if tag == 'stLvLabel':
+            return tag_counts.get('stLvLabel', 0)
+        if tag == 'sumi':
+            return tag_counts.get('sumi', 0)
+        if tag in ('coop', 'bitflag', 'itemIcon', 'selTex'):
+            return tag_counts.get(tag, 0)
+        if tag == 'fName / lName / group':
+            return sum(c for k, c in var_counter.items()
+                       if k in tag_infer.NAMED_VAR_LABELS)
+        return 0
+
+    tag_guide = []
+    for g in tag_infer.TAG_GUIDE:
+        gi = dict(g)
+        gi['count'] = _guide_count(g)
+        if g['tag'] == 'var':
+            gi['inferred'] = tag_var_inferred
+            gi['fallback'] = tag_var_fallback
+            gi['labels'] = [{'n': k, 'c': v}
+                            for k, v in tag_var_labels.most_common(30)]
+        tag_guide.append(gi)
 
     index = {
         'generatedFrom': 'C:\\Users\\14453\\Documents\\P5RScript',
@@ -606,6 +670,13 @@ def main():
                                                       if x in CATEGORY_ORDER else 9))],
         'speakers': [{'n': n, 'c': c} for n, c in speaker_counter.most_common()],
         'vars': [{'n': n, 'c': c} for n, c in var_counter.most_common()],
+        'tagGuide': tag_guide,
+        'tagStats': {
+            'counts': dict(tag_counts),
+            'varInferred': tag_var_inferred,
+            'varFallback': tag_var_fallback,
+            'varConfidence': dict(tag_var_conf),
+        },
         # in-game data errors that were corrected while building this data set
         'dataFixes': {
             'count': fix_count,

@@ -363,7 +363,7 @@
     先去打扫吧。
     «ID MSG_KAWAKAMI_SPOT_ODAIBA_4  对话»
 
-〔旁白〕持有[var 2]的人格面具『[var 5]』，
+〔旁白〕持有〔属性〕的人格面具『〔人格面具名〕』，
     似乎能结下更深的羁绊。
     «ID MND_COOP_DOUZOKUSEI  对话»
 
@@ -380,7 +380,7 @@
     «ID HELP_COOP_BONUS  对话»
 
 【摩尔加纳】喂，你……
-    身上只有[var 1]元嘛。
+    身上只有〔金额〕元嘛。
     这样可是没办法叫川上来。
     «ID MSG_MONEY_NG_MORGANA  对话»
 

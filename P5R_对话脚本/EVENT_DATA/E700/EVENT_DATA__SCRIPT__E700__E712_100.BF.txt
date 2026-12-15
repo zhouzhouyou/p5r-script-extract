@@ -8,5 +8,5 @@
     «ID HELP_IWAI_FUNCTION  对话»
 
 〔旁白〕帮忙岩井的工作，
-    [stIcon 2][stLabel 2]好像得到了磨练……
+    灵巧好像得到了磨练……
     «ID PARAM_UP1  对话»

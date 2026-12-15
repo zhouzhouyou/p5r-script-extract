@@ -7,5 +7,5 @@
     «ID HELP_YOSHIDA_RANK_UP_8  对话»
 
 〔旁白〕好像在帮忙中打动了吉田的心。
-    [stIcon 1][stLabel 1]好像得到了磨练……
+    魅力好像得到了磨练……
     «ID PARAM_UP1  对话»

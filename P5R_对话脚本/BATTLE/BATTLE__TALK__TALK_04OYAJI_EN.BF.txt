@@ -13,7 +13,7 @@
     «ID TalkMsg_EN_CONTACT_00  对话»
 
 〔旁白〕重要的同伴陷入危机了啊……
-    交出[var 0]元，也许可以化解危机哦？
+    交出〔金额〕元，也许可以化解危机哦？
     «ID TalkMsg_EN_CONTACT_01  对话»
 
 〔旁白〕你想救同伴吧？
@@ -27,7 +27,7 @@
 【选项】TalkSel_EN_CONTACT
     ▸ 知道了
     ▸ 不接受你的要求
-    ▸ 向怪盗联盟求援（剩余[var 5]次）
+    ▸ 向怪盗联盟求援（剩余〔剩余次数〕次）
     ▸ ＰＡＮＴＨＥＲ，拜托了
     «ID TalkSel_EN_CONTACT  选项»
 
@@ -37,7 +37,7 @@
     «ID TalkMsg_EN_DECLINE_00  对话»
 
 〔旁白〕……就这么点，我可还不满足呢。
-    再拿[var 0]元过来。
+    再拿〔金额〕元过来。
     你想拯救重要的同伴吧？
     «ID TalkMsg_EN_DECLINE_01  对话»
 
@@ -107,7 +107,7 @@
     «ID TalkMsg_EN_FAKE_CRIED00  对话»
 
 〔旁白〕这女人怎么搞的啊……
-    给我[var 0]元就放过你们！
+    给我〔金额〕元就放过你们！
     «ID TalkMsg_EN_FAKE_CRIED01  对话»
 
 〔旁白〕这家伙怎么回事啊……好吧。

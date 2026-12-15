@@ -28,74 +28,74 @@
     他一定会很高兴的。
     «ID MSG_Toilet_Select_Clean_  对话»
 
-〔旁白〕感觉[stIcon 4][stLabel 4]已经足够了……
+〔旁白〕感觉体贴已经足够了……
     «ID MND_Toilet_ParamEndInfo  对话»
 
 〔旁白〕重新审视一下现在的自己吧……
     «ID MND_ParamInfo_Start  对话»
 
-〔旁白〕[stIcon 0][stLabel 0]的下一个境界还遥不可及……
+〔旁白〕知识的下一个境界还遥不可及……
     «ID MND_ParamInfo_Atama_Long  对话»
 
-〔旁白〕[stIcon 0][stLabel 0]的下一个境界似乎隐约可见了……
+〔旁白〕知识的下一个境界似乎隐约可见了……
     «ID MND_ParamInfo_Atama_Midd  对话»
 
-〔旁白〕[stIcon 0][stLabel 0]的下一个境界似乎触手可及了……！
+〔旁白〕知识的下一个境界似乎触手可及了……！
     «ID MND_ParamInfo_Atama_Shor  对话»
 
-〔旁白〕[stIcon 0][stLabel 0]已经到达最高的境界了……！
+〔旁白〕知识已经到达最高的境界了……！
     «ID MND_ParamInfo_Atama_End  对话»
 
-〔旁白〕[stIcon 1][stLabel 1]的下一个境界还遥不可及……
+〔旁白〕魅力的下一个境界还遥不可及……
     «ID MND_ParamInfo_Iroke_Long  对话»
 
-〔旁白〕[stIcon 1][stLabel 1]的下一个境界似乎隐约可见了……
+〔旁白〕魅力的下一个境界似乎隐约可见了……
     «ID MND_ParamInfo_Iroke_Midd  对话»
 
-〔旁白〕[stIcon 1][stLabel 1]的下一个境界似乎触手可及了……！
+〔旁白〕魅力的下一个境界似乎触手可及了……！
     «ID MND_ParamInfo_Iroke_Shor  对话»
 
-〔旁白〕[stIcon 1][stLabel 1]已经到达最高的境界了……！
+〔旁白〕魅力已经到达最高的境界了……！
     «ID MND_ParamInfo_Iroke_End  对话»
 
-〔旁白〕[stIcon 2][stLabel 2]的下一个境界还遥不可及……
+〔旁白〕灵巧的下一个境界还遥不可及……
     «ID MND_ParamInfo_Kiyou_Long  对话»
 
-〔旁白〕[stIcon 2][stLabel 2]的下一个境界似乎隐约可见了……
+〔旁白〕灵巧的下一个境界似乎隐约可见了……
     «ID MND_ParamInfo_Kiyou_Midd  对话»
 
-〔旁白〕[stIcon 2][stLabel 2]的下一个境界似乎触手可及了……！
+〔旁白〕灵巧的下一个境界似乎触手可及了……！
     «ID MND_ParamInfo_Kiyou_Shor  对话»
 
-〔旁白〕[stIcon 2][stLabel 2]已经到达最高的境界了……！
+〔旁白〕灵巧已经到达最高的境界了……！
     «ID MND_ParamInfo_Kiyou_End  对话»
 
-〔旁白〕[stIcon 3][stLabel 3]的下一个境界还遥不可及……
+〔旁白〕勇气的下一个境界还遥不可及……
     «ID MND_ParamInfo_Dokyo_Long  对话»
 
-〔旁白〕[stIcon 3][stLabel 3]的下一个境界似乎隐约可见了……
+〔旁白〕勇气的下一个境界似乎隐约可见了……
     «ID MND_ParamInfo_Dokyo_Midd  对话»
 
-〔旁白〕[stIcon 3][stLabel 3]的下一个境界似乎触手可及了……！
+〔旁白〕勇气的下一个境界似乎触手可及了……！
     «ID MND_ParamInfo_Dokyo_Shor  对话»
 
-〔旁白〕[stIcon 3][stLabel 3]已经到达最高的境界了……！
+〔旁白〕勇气已经到达最高的境界了……！
     «ID MND_ParamInfo_Dokyo_End  对话»
 
-〔旁白〕[stIcon 4][stLabel 4]的下一个境界还遥不可及……
+〔旁白〕体贴的下一个境界还遥不可及……
     «ID MND_ParamInfo_Yasas_Long  对话»
 
-〔旁白〕[stIcon 4][stLabel 4]的下一个境界似乎隐约可见了……
+〔旁白〕体贴的下一个境界似乎隐约可见了……
     «ID MND_ParamInfo_Yasas_Midd  对话»
 
-〔旁白〕[stIcon 4][stLabel 4]的下一个境界似乎触手可及了……！
+〔旁白〕体贴的下一个境界似乎触手可及了……！
     «ID MND_ParamInfo_Yasas_Shor  对话»
 
-〔旁白〕[stIcon 4][stLabel 4]已经到达最高的境界了……！
+〔旁白〕体贴已经到达最高的境界了……！
     «ID MND_ParamInfo_Yasas_End  对话»
 
 【摩尔加纳】那么，要开始打扫了吗？
-    感觉说不定能磨练一下[stIcon 4][stLabel 4]哦。
+    感觉说不定能磨练一下体贴哦。
     «ID MSG_ToiletClean_Ask  对话»
 
 【选项】SEL_ToiletClean_Fix
@@ -107,7 +107,7 @@
     如果还有其他事情的话，那就没办法啦。
     «ID MSG_ToiletClean_Cancel  对话»
 
-【佐仓　惣治郎】[coop 6 3 1003]……哦，帮了大忙呢。
+【佐仓　惣治郎】……哦，帮了大忙呢。
     那我就回家了。
     小心不要弄坏店里的东西哦？
     «ID MSG_RuburanClean_Start  对话»

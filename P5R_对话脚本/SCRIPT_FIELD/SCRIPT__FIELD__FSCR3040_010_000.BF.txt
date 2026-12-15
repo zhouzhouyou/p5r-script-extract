@@ -49,9 +49,9 @@
 
 【选项】SEL_MGK_CD_START
     ▸ 关掉ＣＤ
-    ▸ [var 0]
-    ▸ [var 1]
-    ▸ [var 2]
+    ▸ 〔CD名〕
+    ▸ 〔CD名〕
+    ▸ 〔CD名〕
     «ID SEL_MGK_CD_START  选项»
 
 【摩尔加纳】嗯……听这首吗？

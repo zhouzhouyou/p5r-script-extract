@@ -165,11 +165,11 @@
     «ID MSG_RANK_Max  对话»
 
 【田中暗黑购物站】目前[lName]大人的购物总额是
-    [var 0]元。
+    〔金额〕元。
     «ID MSG_NO_RANK_UP  对话»
 
 【田中暗黑购物站】目前ＪＯＫＥＲ大人的购物总额是
-    [var 0]元。
+    〔金额〕元。
     «ID MSG_NO_RANK_UP_NAME_CHAN  对话»
 
 【田中暗黑购物站】商品会在近日内送达！
